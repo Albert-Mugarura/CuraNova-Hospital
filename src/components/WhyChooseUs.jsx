@@ -74,7 +74,7 @@ export default function WhyChooseUs() {
         {/* Values strip */}
         <div className="bg-gradient-to-r from-blue-900 to-blue-700 rounded-3xl p-10 shadow-2xl shadow-blue-900/30">
           <p className="text-blue-200 text-sm font-semibold uppercase tracking-wider text-center mb-8">Our Core Values</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
             {values.map(({ label, desc }) => (
               <div key={label} className="text-center group cursor-default">
                 <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-white/20 transition-colors">

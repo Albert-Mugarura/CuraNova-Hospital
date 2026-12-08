@@ -55,7 +55,7 @@ function JobCard({ job }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all">
       <button
-        className="w-full text-left p-7 flex items-start justify-between gap-4 hover:bg-blue-50/50 transition-colors"
+        className="w-full text-left p-5 sm:p-7 flex items-start justify-between gap-4 hover:bg-blue-50/50 transition-colors"
         onClick={() => setOpen(!open)}
       >
         <div className="flex gap-4 items-start">
@@ -75,7 +75,7 @@ function JobCard({ job }) {
       </button>
 
       {open && (
-        <div className="px-7 pb-7 border-t border-gray-50">
+        <div className="px-5 sm:px-7 pb-5 sm:pb-7 border-t border-gray-50">
           <div className="pt-5 space-y-5">
             <div>
               <h4 className="font-semibold text-blue-900 text-sm mb-2">Job Description</h4>
@@ -133,7 +133,7 @@ export default function CareersPage() {
           </div>
 
           {/* General application */}
-          <div className="mt-10 bg-gradient-to-br from-blue-900 to-blue-700 rounded-3xl p-8 text-center shadow-2xl shadow-blue-900/30">
+          <div className="mt-10 bg-gradient-to-br from-blue-900 to-blue-700 rounded-3xl p-6 sm:p-8 text-center shadow-2xl shadow-blue-900/30">
             <h3 className="text-xl font-bold text-white mb-3">Don't see a suitable position?</h3>
             <p className="text-blue-200 text-sm mb-6 max-w-md mx-auto">
               We welcome general applications from qualified healthcare professionals.

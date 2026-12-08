@@ -61,8 +61,9 @@ export default function Location() {
               title="CuraNova Location"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127672.47098788!2d32.5!3d0.31!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc0f8c4a1a1b%3A0x0!2sEntebbe%20Rd%2C%20Kampala%2C%20Uganda!5e0!3m2!1sen!2sug!4v1700000000000"
               width="100%"
-              height="480"
-              style={{ border: 0, display: 'block' }}
+              height="360"
+              className="block sm:h-[480px]"
+              style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

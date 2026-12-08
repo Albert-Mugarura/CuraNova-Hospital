@@ -3,6 +3,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #fff; }
+  * { -webkit-tap-highlight-color: transparent; }
 }
 
 @layer utilities {
@@ -11,9 +12,11 @@
     transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
     will-change: transform;
   }
-  .card-3d:hover {
-    transform: translateY(-10px) rotateX(5deg) rotateY(-3deg) scale(1.02);
-    box-shadow: 0 40px 80px -16px rgba(29, 78, 216, 0.3), 0 20px 40px -20px rgba(0,0,0,0.25);
+  @media (hover: hover) {
+    .card-3d:hover {
+      transform: translateY(-10px) rotateX(5deg) rotateY(-3deg) scale(1.02);
+      box-shadow: 0 40px 80px -16px rgba(29, 78, 216, 0.3), 0 20px 40px -20px rgba(0,0,0,0.25);
+    }
   }
 
   /* ── Glassmorphism ── */
@@ -76,7 +79,9 @@
   .img-zoom img {
     transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
   }
-  .img-zoom:hover img { transform: scale(1.08); }
+  @media (hover: hover) {
+    .img-zoom:hover img { transform: scale(1.08); }
+  }
 
   /* ── Stat / pillar card ── */
   .stat-card {
@@ -84,11 +89,13 @@
     border: 1px solid rgba(59,130,246,0.15);
     transition: all 0.35s ease;
   }
-  .stat-card:hover {
-    background: linear-gradient(135deg, rgba(29,78,216,0.16), rgba(96,165,250,0.1));
-    border-color: rgba(59,130,246,0.45);
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px -12px rgba(29,78,216,0.2);
+  @media (hover: hover) {
+    .stat-card:hover {
+      background: linear-gradient(135deg, rgba(29,78,216,0.16), rgba(96,165,250,0.1));
+      border-color: rgba(59,130,246,0.45);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px -12px rgba(29,78,216,0.2);
+    }
   }
 
   /* ── Floating glow orbs ── */
@@ -120,9 +127,11 @@
   .icon-glow {
     transition: box-shadow 0.3s ease, transform 0.3s ease;
   }
-  .group:hover .icon-glow {
-    box-shadow: 0 0 24px rgba(59,130,246,0.6);
-    transform: scale(1.1) rotate(-5deg);
+  @media (hover: hover) {
+    .group:hover .icon-glow {
+      box-shadow: 0 0 24px rgba(59,130,246,0.6);
+      transform: scale(1.1) rotate(-5deg);
+    }
   }
 
   /* ── Scroll indicator ── */

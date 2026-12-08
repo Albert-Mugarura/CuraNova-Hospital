@@ -7,12 +7,12 @@ export default function HomeContact() {
       <div className="absolute inset-0 hero-gradient" />
       <div className="absolute inset-0 opacity-10" style={{backgroundImage:'radial-gradient(circle at 20% 50%, #3b82f6 0%, transparent 50%)'}} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
 
           <div>
             <span className="section-tag-light">Contact Us</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to visit us?</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">Ready to visit us?</h2>
             <p className="text-blue-200 mb-7 leading-relaxed">
               We are open 24 hours a day, 7 days a week. Walk in or book an appointment online.
             </p>
@@ -32,7 +32,7 @@ export default function HomeContact() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
               { Icon: Phone, label: 'Call Us', value: '0703 762 649', href: 'tel:0703762649' },
               { Icon: Mail, label: 'Email', value: 'muhiirespencer@gmail.com', href: 'mailto:muhiirespencer@gmail.com' },

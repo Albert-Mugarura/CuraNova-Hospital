@@ -59,7 +59,7 @@ export default function DoctorsPage() {
           </div>
 
           {/* CTA */}
-          <div className="mt-16 bg-gradient-to-r from-blue-900 to-blue-700 rounded-3xl p-10 text-center shadow-2xl shadow-blue-900/30">
+          <div className="mt-16 bg-gradient-to-r from-blue-900 to-blue-700 rounded-3xl p-7 sm:p-10 text-center shadow-2xl shadow-blue-900/30">
             <h3 className="text-2xl font-bold text-white mb-3">Need to speak with a doctor?</h3>
             <p className="text-blue-200 mb-6 max-w-md mx-auto">
               Call us now or book an appointment online. Our team is available 24/7 for emergencies.

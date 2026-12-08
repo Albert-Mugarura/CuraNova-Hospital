@@ -55,8 +55,8 @@ export default function Contact() {
           </div>
 
           {/* Form */}
-          <form className="glass rounded-3xl p-8 space-y-5" onSubmit={e => e.preventDefault()}>
-            <div className="grid grid-cols-2 gap-4">
+          <form className="glass rounded-3xl p-6 sm:p-8 space-y-5" onSubmit={e => e.preventDefault()}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-blue-200 text-xs font-semibold uppercase tracking-wider block mb-2">
                   Full Name

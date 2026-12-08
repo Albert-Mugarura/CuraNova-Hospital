@@ -127,7 +127,7 @@ export default function AboutPage() {
             <span className="section-tag">What We Stand For</span>
             <h2 className="text-3xl font-bold text-blue-900">Our Core Values</h2>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {values.map(({ Icon, label, desc }) => (
               <div key={label} className="card-3d bg-white rounded-2xl p-6 border border-gray-100 text-center group cursor-default">
                 <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center mx-auto mb-3 shadow-lg shadow-blue-600/25 icon-glow">

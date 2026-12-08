@@ -79,8 +79,8 @@ export default function DepartmentsPage() {
             {departments.map(({ Icon, name, desc, services }) => (
               <div key={name} className="card-3d bg-white rounded-2xl border border-gray-100 p-8 group cursor-default relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-600/0 to-blue-400/0 group-hover:from-blue-600/4 group-hover:to-blue-400/4 transition-all duration-500 rounded-2xl" />
-                <div className="relative flex gap-5">
-                  <div className="flex-shrink-0 w-13 h-13 w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-600/25 icon-glow">
+                <div className="relative flex flex-col sm:flex-row gap-4 sm:gap-5">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-600/25 icon-glow">
                     <Icon size={24} className="text-white" />
                   </div>
                   <div className="flex-1">

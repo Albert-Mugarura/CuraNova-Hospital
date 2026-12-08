@@ -28,7 +28,7 @@ export default function Hero() {
       <div className="glow-orb w-96 h-96 bg-blue-600/20 top-1/4 left-1/4" />
       <div className="glow-orb w-64 h-64 bg-blue-400/10 bottom-1/4 right-1/3" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
         {/* Left — copy */}
         <div>
@@ -38,15 +38,15 @@ export default function Hero() {
           <p className="text-blue-300 text-sm font-medium tracking-wide mb-3 fade-up-delay-1">
             Modern healthcare, built for every patient
           </p>
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 fade-up-delay-1">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-5 fade-up-delay-1">
             Your Health,<br />
             <span className="text-gradient">Our Mission</span>
           </h1>
-          <p className="text-blue-100/85 text-lg leading-relaxed mb-10 max-w-lg fade-up-delay-2">
+          <p className="text-blue-100/85 text-base sm:text-lg leading-relaxed mb-8 max-w-lg fade-up-delay-2">
             CuraNova Hospital delivers world-class medical care with compassion and precision.
             State-of-the-art facilities, expert specialists, and patient-centred service — all under one roof.
           </p>
-          <div className="flex flex-wrap gap-4 fade-up-delay-3">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 fade-up-delay-3">
             <Link
               to="/appointment"
               className="flex items-center gap-2 px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-all shadow-xl shadow-blue-600/40 hover:shadow-blue-500/60 hover:-translate-y-1"
@@ -63,7 +63,7 @@ export default function Hero() {
         </div>
 
         {/* Right — stats grid */}
-        <div className="hidden lg:grid grid-cols-2 gap-4 fade-up-delay-2">
+        <div className="grid grid-cols-2 gap-4 fade-up-delay-2">
           {stats.map(({ number, label }) => (
             <div
               key={label}
