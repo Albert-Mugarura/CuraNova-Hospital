@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #fff; }
+}
+
+@layer utilities {
+  /* ── 3D card tilt ── */
+  .card-3d {
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+    will-change: transform;
+  }
+  .card-3d:hover {
+    transform: translateY(-10px) rotateX(5deg) rotateY(-3deg) scale(1.02);
+    box-shadow: 0 40px 80px -16px rgba(29, 78, 216, 0.3), 0 20px 40px -20px rgba(0,0,0,0.25);
+  }
+
+  /* ── Glassmorphism ── */
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* ── Text gradient ── */
+  .text-gradient {
+    background: linear-gradient(135deg, #60a5fa, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Hero gradient bg ── */
+  .hero-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+  }
+
+  /* ── Section label pill ── */
+  .section-tag {
+    display: inline-block;
+    background: rgba(29, 78, 216, 0.08);
+    color: #2563eb;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    margin-bottom: 1rem;
+  }
+  .section-tag-light {
+    display: inline-block;
+    background: rgba(96, 165, 250, 0.15);
+    color: #93c5fd;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    margin-bottom: 1rem;
+  }
+
+  /* ── Image zoom on hover ── */
+  .img-zoom { overflow: hidden; }
+  .img-zoom img {
+    transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .img-zoom:hover img { transform: scale(1.08); }
+
+  /* ── Stat / pillar card ── */
+  .stat-card {
+    background: linear-gradient(135deg, rgba(29,78,216,0.08), rgba(96,165,250,0.04));
+    border: 1px solid rgba(59,130,246,0.15);
+    transition: all 0.35s ease;
+  }
+  .stat-card:hover {
+    background: linear-gradient(135deg, rgba(29,78,216,0.16), rgba(96,165,250,0.1));
+    border-color: rgba(59,130,246,0.45);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px -12px rgba(29,78,216,0.2);
+  }
+
+  /* ── Floating glow orbs ── */
+  .glow-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  /* ── Underline slide ── */
+  .underline-slide {
+    position: relative;
+  }
+  .underline-slide::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #3b82f6;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+  .underline-slide:hover::after { width: 100%; }
+
+  /* ── Service card icon glow ── */
+  .icon-glow {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .group:hover .icon-glow {
+    box-shadow: 0 0 24px rgba(59,130,246,0.6);
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  /* ── Scroll indicator ── */
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateY(0) translateX(-50%); }
+    50% { transform: translateY(8px) translateX(-50%); }
+  }
+  .scroll-indicator { animation: scrollBounce 2s ease-in-out infinite; }
+
+  /* ── Fade-in on load ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .fade-up-delay-1 { animation: fadeUp 0.7s 0.15s ease both; }
+  .fade-up-delay-2 { animation: fadeUp 0.7s 0.3s ease both; }
+  .fade-up-delay-3 { animation: fadeUp 0.7s 0.45s ease both; }
+}

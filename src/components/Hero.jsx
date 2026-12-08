@@ -1,0 +1,86 @@
+import { ArrowRight, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import buildingExterior from '../assets/page_04.jpeg'
+
+const stats = [
+  { number: '24/7', label: 'Emergency Care' },
+  { number: '8+', label: 'Medical Services' },
+  { number: '100%', label: 'Patient Focused' },
+  { number: '5 Star', label: 'Quality Standard' },
+]
+
+export default function Hero() {
+  return (
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+
+      {/* Background — exterior building photo */}
+      <img
+        src={buildingExterior}
+        alt="CuraNova Hospital — Main Entrance"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+
+      {/* Layered overlays for depth */}
+      <div className="absolute inset-0 bg-gradient-to-r from-blue-950/96 via-blue-900/80 to-blue-800/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-blue-950/70 via-transparent to-transparent" />
+
+      {/* Ambient glow orbs */}
+      <div className="glow-orb w-96 h-96 bg-blue-600/20 top-1/4 left-1/4" />
+      <div className="glow-orb w-64 h-64 bg-blue-400/10 bottom-1/4 right-1/3" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+        {/* Left — copy */}
+        <div>
+          <span className="section-tag-light fade-up">
+            Entebbe Road, Kampala
+          </span>
+          <p className="text-blue-300 text-sm font-medium tracking-wide mb-3 fade-up-delay-1">
+            Modern healthcare, built for every patient
+          </p>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 fade-up-delay-1">
+            Your Health,<br />
+            <span className="text-gradient">Our Mission</span>
+          </h1>
+          <p className="text-blue-100/85 text-lg leading-relaxed mb-10 max-w-lg fade-up-delay-2">
+            CuraNova Hospital delivers world-class medical care with compassion and precision.
+            State-of-the-art facilities, expert specialists, and patient-centred service — all under one roof.
+          </p>
+          <div className="flex flex-wrap gap-4 fade-up-delay-3">
+            <Link
+              to="/appointment"
+              className="flex items-center gap-2 px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-all shadow-xl shadow-blue-600/40 hover:shadow-blue-500/60 hover:-translate-y-1"
+            >
+              Book Appointment <ArrowRight size={18} />
+            </Link>
+            <a
+              href="tel:0703762649"
+              className="flex items-center gap-2 px-7 py-3.5 glass text-white font-semibold rounded-xl hover:bg-white/15 transition-all"
+            >
+              <Phone size={18} /> 0703 762 649
+            </a>
+          </div>
+        </div>
+
+        {/* Right — stats grid */}
+        <div className="hidden lg:grid grid-cols-2 gap-4 fade-up-delay-2">
+          {stats.map(({ number, label }) => (
+            <div
+              key={label}
+              className="glass rounded-2xl p-7 text-center card-3d hover:bg-white/12 transition-all cursor-default"
+            >
+              <p className="text-4xl font-bold text-white mb-2">{number}</p>
+              <p className="text-blue-200 text-sm font-medium">{label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <a href="#about" className="absolute bottom-8 left-1/2 scroll-indicator flex flex-col items-center gap-2 text-blue-300">
+        <span className="text-xs tracking-widest uppercase font-medium">Scroll</span>
+        <div className="w-px h-8 bg-gradient-to-b from-blue-300 to-transparent" />
+      </a>
+    </section>
+  )
+}
