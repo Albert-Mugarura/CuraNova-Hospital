@@ -2,15 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <script>
-      // Redirect to the app with the path encoded as a query param
-      var l = window.location;
-      l.replace(
-        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-        '/CuraNova-Hospital/' +
-        '?p=' + encodeURIComponent(l.pathname.slice('/CuraNova-Hospital'.length) + l.search) +
-        (l.hash || '')
-      );
-    </script>
+    <meta http-equiv="refresh" content="0;url=/CuraNova-Hospital/" />
   </head>
+  <body></body>
 </html>

@@ -12,7 +12,7 @@ function ScrollToTop() {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/CuraNova-Hospital">
+    <BrowserRouter basename="/CuraNova-Hospital/">
       <ScrollToTop />
       <App />
     </BrowserRouter>
