@@ -44,7 +44,7 @@ export default function About() {
               Healthcare Built Around You
             </h2>
             <p className="text-gray-500 text-base leading-relaxed mb-7">
-              CuraNova Hospital is a modern medical facility along Entebbe Road, Kampala.
+              CuraNova Hospital is a modern, 100-bed healthcare facility in Kitara, Wakiso District, along the Kampala–Entebbe Highway.
               We combine advanced technology with genuine human care — from emergency response
               to specialist consultations, we are here every step of the way.
             </p>

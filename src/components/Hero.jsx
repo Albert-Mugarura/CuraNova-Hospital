@@ -36,7 +36,7 @@ export default function Hero() {
             Kitara, Wakiso District
           </span>
           <p className="text-blue-300 text-sm font-medium tracking-wide mb-3 fade-up-delay-1">
-            Modern healthcare, built for every patient
+            Modern Medicine. Compassionate Healing.
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-5 fade-up-delay-1">
             Your Health,<br />

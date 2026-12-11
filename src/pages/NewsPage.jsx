@@ -6,8 +6,8 @@ const news = [
     date: 'December 2024',
     category: 'Announcement',
     title: 'CuraNova Hospital Now Open',
-    excerpt: 'We are proud to announce the official opening of CuraNova Hospital along Entebbe Road, Kampala. Our doors are now open 24 hours a day, 7 days a week, ready to serve the community.',
-    full: 'CuraNova Hospital has officially opened its doors to patients along Entebbe Road, Kampala. The hospital offers a full range of medical services including emergency care, outpatient consultations, surgery, maternity, laboratory and pharmacy services. We welcome all patients and look forward to serving the community.',
+    excerpt: 'We are proud to announce the official opening of CuraNova Hospital in Kitara, Wakiso District (along the Kampala–Entebbe Highway). Our doors are now open 24 hours a day, 7 days a week, ready to serve the community.',
+    full: 'CuraNova Hospital has officially opened its doors to patients in Kitara, Wakiso District (along the Kampala–Entebbe Highway). The hospital offers a full range of medical services including emergency care, outpatient consultations, surgery, maternity, laboratory and pharmacy services. We welcome all patients and look forward to serving the community.',
   },
   {
     date: 'December 2024',

@@ -30,7 +30,7 @@ export default function AboutPage() {
               <div className="absolute bottom-5 left-5 right-5">
                 <div className="glass rounded-xl px-4 py-3">
                   <p className="text-white font-semibold text-sm">CuraNova Hospital</p>
-                  <p className="text-blue-200 text-xs mt-0.5">Entebbe Road, Kampala, Uganda</p>
+                  <p className="text-blue-200 text-xs mt-0.5">Kitara, Wakiso District, Uganda</p>
                 </div>
               </div>
             </div>
@@ -39,8 +39,8 @@ export default function AboutPage() {
               <h2 className="text-3xl font-bold text-blue-900 mb-4">About CuraNova Hospital</h2>
               <div className="space-y-3 text-gray-500 text-sm leading-relaxed">
                 <p>
-                  CuraNova Hospital is a modern, full-service medical facility located along Entebbe Road,
-                  Kampala, Uganda. Established in 2024, we were founded to make quality healthcare
+                  CuraNova Hospital is a modern, 100-bed healthcare facility in Kitara, Wakiso District,
+                  along the Kampala–Entebbe Highway, Uganda. We were founded to make quality healthcare
                   accessible and affordable to every person in our community.
                 </p>
                 <p>
@@ -71,8 +71,8 @@ export default function AboutPage() {
                   lacked access to modern facilities combining advanced technology with genuine human care.
                 </p>
                 <p>
-                  Built along Entebbe Road — one of Kampala's most accessible arterial roads — we ensure
-                  patients from all parts of the city can reach us easily, at any time.
+                  Located in Kitara, Wakiso District, along the Kampala–Entebbe Highway — we ensure
+                  patients from Kampala, Entebbe, and surrounding areas can reach us easily, at any time.
                 </p>
                 <p>
                   Since opening, CuraNova has grown steadily, expanding services and welcoming a team

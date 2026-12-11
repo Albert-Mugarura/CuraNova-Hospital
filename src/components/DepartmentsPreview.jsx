@@ -1,11 +1,31 @@
 import { Link } from 'react-router-dom'
-import { Baby, Scissors, FlaskConical, Stethoscope, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 const preview = [
-  { Icon: Stethoscope, name: 'General Medicine', desc: 'Outpatient consultations and general health management for all ages.' },
-  { Icon: Baby, name: 'Maternity', desc: 'Antenatal care, safe delivery and postnatal support in a caring environment.' },
-  { Icon: Scissors, name: 'Surgery', desc: 'General and specialised surgical procedures in a fully equipped theatre.' },
-  { Icon: FlaskConical, name: 'Laboratory', desc: 'Comprehensive diagnostic testing with fast, accurate results.' },
+  {
+    name: 'General Medicine',
+    desc: 'Outpatient consultations and general health management for all ages.',
+    image: 'https://images.pexels.com/photos/6129154/pexels-photo-6129154.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Black medical team in a hospital corridor',
+  },
+  {
+    name: 'Maternity',
+    desc: 'Antenatal care, safe delivery and postnatal support in a caring environment.',
+    image: 'https://images.pexels.com/photos/34185205/pexels-photo-34185205.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Mother and newborn baby receiving care',
+  },
+  {
+    name: 'Surgery',
+    desc: 'General and specialised surgical procedures in a fully equipped theatre.',
+    image: 'https://images.pexels.com/photos/16903231/pexels-photo-16903231.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Surgical team in an operating theatre',
+  },
+  {
+    name: 'Laboratory',
+    desc: 'Comprehensive diagnostic testing with fast, accurate results.',
+    image: 'https://images.pexels.com/photos/3825541/pexels-photo-3825541.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Medical laboratory professional at work',
+  },
 ]
 
 export default function DepartmentsPreview() {
@@ -21,13 +41,18 @@ export default function DepartmentsPreview() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {preview.map(({ Icon, name, desc }) => (
-            <div key={name} className="card-3d bg-white rounded-2xl p-7 border border-gray-100 group cursor-default relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-600/0 to-blue-400/0 group-hover:from-blue-600/4 group-hover:to-blue-400/4 transition-all duration-500 rounded-2xl" />
-              <div className="relative">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center mb-5 shadow-lg shadow-blue-600/25 icon-glow">
-                  <Icon size={22} className="text-white" />
-                </div>
+          {preview.map(({ name, desc, image, alt }) => (
+            <div key={name} className="card-3d bg-white rounded-2xl border border-gray-100 group cursor-default relative overflow-hidden">
+              <div className="relative h-44 overflow-hidden">
+                <img
+                  src={image}
+                  alt={alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/30 to-transparent" />
+              </div>
+              <div className="relative p-6">
                 <h3 className="font-semibold text-blue-900 mb-2">{name}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
                 <div className="mt-5 h-0.5 w-0 bg-gradient-to-r from-blue-600 to-blue-400 group-hover:w-full transition-all duration-500 rounded-full" />
