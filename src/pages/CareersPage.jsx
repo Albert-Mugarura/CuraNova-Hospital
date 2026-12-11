@@ -310,14 +310,26 @@ export default function CareersPage() {
           </div>
 
           <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5 sm:p-6 mb-8">
-            <h3 className="font-semibold text-blue-900 mb-2">How to apply (all positions)</h3>
-            <ul className="text-sm text-gray-600 space-y-1.5">
-              <li className="flex gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />Submit a <span className="font-medium text-gray-700">single merged PDF</span> containing your application letter (indicating the position), an updated CV with contact details of three (3) professional referees, and copies of relevant academic certificates and valid annual practising licences (UMDPC / UNMC / AHPC).</li>
-              <li className="flex gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />Address to: <span className="font-medium text-gray-700">The Recruitment Committee, CuraNova Hospital</span>.</li>
-              <li className="flex gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />Use the <span className="font-medium text-gray-700">exact job title</span> as your email subject.</li>
-              <li className="flex gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />Application deadline: <span className="font-medium text-gray-700">{APPLY_DEADLINE}</span>.</li>
+            <h3 className="font-semibold text-blue-900 mb-4">How to apply (all positions)</h3>
+            <ul className="text-sm text-gray-600 space-y-3">
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
+                <span>Submit a <span className="font-medium text-gray-700">single merged PDF</span> containing your application letter (indicating the position), an updated CV with contact details of three (3) professional referees, and copies of relevant academic certificates and valid annual practising licences (UMDPC / UNMC / AHPC).</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
+                <span>Address to: <span className="font-medium text-gray-700">The Recruitment Committee, CuraNova Hospital</span>.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
+                <span>Use the <span className="font-medium text-gray-700">exact job title</span> as your email subject.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
+                <span>Application deadline: <span className="font-medium text-gray-700">{APPLY_DEADLINE}</span>.</span>
+              </li>
             </ul>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm">
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <a href={`mailto:${APPLY_EMAIL}`} className="inline-flex items-center gap-2 text-blue-700 font-medium hover:underline">
                 <Mail size={15} /> {APPLY_EMAIL}
               </a>
