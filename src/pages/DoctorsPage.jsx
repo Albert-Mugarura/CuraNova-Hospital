@@ -66,10 +66,10 @@ export default function DoctorsPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="tel:0703762649"
+                href="tel:+256746431489"
                 className="flex items-center gap-2 px-6 py-3 bg-white text-blue-700 font-semibold rounded-xl hover:bg-blue-50 transition-colors shadow-lg"
               >
-                <Phone size={18} /> 0703 762 649
+                <Phone size={18} /> 0746 431 489
               </a>
               <Link
                 to="/appointment"

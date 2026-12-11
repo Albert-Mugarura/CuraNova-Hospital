@@ -34,9 +34,9 @@ export default function HomeContact() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
-              { Icon: Phone, label: 'Call Us', value: '0703 762 649', href: 'tel:0703762649' },
-              { Icon: Mail, label: 'Email', value: 'muhiirespencer@gmail.com', href: 'mailto:muhiirespencer@gmail.com' },
-              { Icon: MapPin, label: 'Location', value: 'Entebbe Road, Kampala', href: null },
+              { Icon: Phone, label: 'Call Us', value: '0746 431 489 / 0790 466 559', href: 'tel:+256746431489' },
+              { Icon: Mail, label: 'Email', value: 'info@curanovahospital.com', href: 'mailto:info@curanovahospital.com' },
+              { Icon: MapPin, label: 'Location', value: 'Kitara, Wakiso District', href: null },
             ].map(({ Icon, label, value, href }) => (
               <div key={label} className="glass rounded-2xl p-5 group hover:bg-white/14 transition-all">
                 <div className="w-9 h-9 rounded-lg bg-blue-600/70 flex items-center justify-center mb-3 icon-glow">

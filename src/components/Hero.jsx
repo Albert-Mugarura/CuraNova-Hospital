@@ -33,7 +33,7 @@ export default function Hero() {
         {/* Left — copy */}
         <div>
           <span className="section-tag-light fade-up">
-            Entebbe Road, Kampala
+            Kitara, Wakiso District
           </span>
           <p className="text-blue-300 text-sm font-medium tracking-wide mb-3 fade-up-delay-1">
             Modern healthcare, built for every patient
@@ -54,10 +54,10 @@ export default function Hero() {
               Book Appointment <ArrowRight size={18} />
             </Link>
             <a
-              href="tel:0703762649"
+              href="tel:+256746431489"
               className="flex items-center gap-2 px-7 py-3.5 glass text-white font-semibold rounded-xl hover:bg-white/15 transition-all"
             >
-              <Phone size={18} /> 0703 762 649
+              <Phone size={18} /> 0746 431 489
             </a>
           </div>
         </div>

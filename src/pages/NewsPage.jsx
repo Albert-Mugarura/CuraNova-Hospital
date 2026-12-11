@@ -14,7 +14,7 @@ const news = [
     category: 'Services',
     title: '24/7 Emergency Services Now Available',
     excerpt: 'Our emergency and casualty department is fully operational, providing round-the-clock care for all urgent and critical medical cases.',
-    full: 'CuraNova Hospital\'s Emergency & Casualty department is now fully operational. Our trained emergency team is available 24 hours a day, 7 days a week to handle all urgent and critical cases. Patients requiring emergency care can walk in at any time or call 0703 762 649.',
+    full: 'CuraNova Hospital\'s Emergency & Casualty department is now fully operational. Our trained emergency team is available 24 hours a day, 7 days a week to handle all urgent and critical cases. Patients requiring emergency care can walk in at any time or call 0746 431 489 / 0790 466 559.',
   },
   {
     date: 'January 2025',

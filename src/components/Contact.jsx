@@ -1,9 +1,10 @@
 import { Phone, Mail, MapPin, Clock } from 'lucide-react'
 
 const contactInfo = [
-  { Icon: Phone, label: 'Phone', value: '0703 762 649', href: 'tel:0703762649' },
-  { Icon: Mail, label: 'Email', value: 'muhiirespencer@gmail.com', href: 'mailto:muhiirespencer@gmail.com' },
-  { Icon: MapPin, label: 'Address', value: 'Entebbe Road, Kampala, Uganda', href: null },
+  { Icon: Phone, label: 'Phone', value: '0746 431 489', href: 'tel:+256746431489' },
+  { Icon: Phone, label: 'Phone', value: '0790 466 559', href: 'tel:+256790466559' },
+  { Icon: Mail, label: 'Email', value: 'info@curanovahospital.com', href: 'mailto:info@curanovahospital.com' },
+  { Icon: MapPin, label: 'Address', value: 'Kitara, Wakiso District (Kampala–Entebbe Highway), Uganda', href: null },
   { Icon: Clock, label: 'Hours', value: '24/7 — Always Open', href: null },
 ]
 

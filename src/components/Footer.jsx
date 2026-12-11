@@ -26,7 +26,7 @@ export default function Footer() {
               </div>
               <div className="leading-tight">
                 <span className="text-white font-bold text-base block">CuraNova Hospital</span>
-                <span className="text-gray-500 text-xs">Entebbe Road, Kampala</span>
+                <span className="text-gray-500 text-xs">Kitara, Wakiso District</span>
               </div>
             </div>
             <p className="text-sm leading-relaxed text-gray-500 max-w-xs">
@@ -55,12 +55,15 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold text-sm mb-4 uppercase tracking-wider">Contact</h4>
             <div className="space-y-2 text-sm">
-              <p className="text-gray-500">Entebbe Road, Kampala, Uganda</p>
-              <a href="tel:0703762649" className="block text-gray-500 hover:text-white transition-colors">
-                0703 762 649
+              <p className="text-gray-500">Kitara, Wakiso District (Kampala–Entebbe Highway), Uganda</p>
+              <a href="tel:+256746431489" className="block text-gray-500 hover:text-white transition-colors">
+                0746 431 489
               </a>
-              <a href="mailto:muhiirespencer@gmail.com" className="block text-gray-500 hover:text-white transition-colors">
-                muhiirespencer@gmail.com
+              <a href="tel:+256790466559" className="block text-gray-500 hover:text-white transition-colors">
+                0790 466 559
+              </a>
+              <a href="mailto:info@curanovahospital.com" className="block text-gray-500 hover:text-white transition-colors">
+                info@curanovahospital.com
               </a>
               <p className="text-blue-500 font-medium text-xs mt-3">Open 24 hours, 7 days a week</p>
             </div>
