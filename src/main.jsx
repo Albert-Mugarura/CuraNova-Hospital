@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, useLocation } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
+import { AuthProvider } from './lib/auth.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -13,8 +14,10 @@ function ScrollToTop() {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter basename="/CuraNova-Hospital/">
-      <ScrollToTop />
-      <App />
+      <AuthProvider>
+        <ScrollToTop />
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )

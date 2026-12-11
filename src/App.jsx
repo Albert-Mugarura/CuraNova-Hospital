@@ -14,6 +14,16 @@ import NewsPage from './pages/NewsPage'
 import ContactPage from './pages/ContactPage'
 import LoginPage from './pages/LoginPage'
 
+import ProtectedRoute from './components/ProtectedRoute'
+import AdminLayout from './pages/admin/AdminLayout'
+import AdminDashboard from './pages/admin/AdminDashboard'
+import AdminJobs from './pages/admin/AdminJobs'
+import AdminApplications from './pages/admin/AdminApplications'
+import AdminEnquiries from './pages/admin/AdminEnquiries'
+import AdminNews from './pages/admin/AdminNews'
+import AdminServices from './pages/admin/AdminServices'
+import AdminSettings from './pages/admin/AdminSettings'
+
 import './index.css'
 
 export default function App() {
@@ -32,6 +42,23 @@ export default function App() {
           <Route path="/news" element={<NewsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/login" element={<LoginPage />} />
+
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<AdminDashboard />} />
+            <Route path="jobs" element={<AdminJobs />} />
+            <Route path="applications" element={<AdminApplications />} />
+            <Route path="enquiries" element={<AdminEnquiries />} />
+            <Route path="news" element={<AdminNews />} />
+            <Route path="services" element={<AdminServices />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
         </Routes>
       </main>
       <Footer />
