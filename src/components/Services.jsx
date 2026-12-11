@@ -20,7 +20,7 @@ const services = [
   {
     title: 'Surgical Theatre',
     desc: 'Fully equipped operating theatre for general and specialized surgical procedures.',
-    image: 'https://images.pexels.com/photos/16903231/pexels-photo-16903231.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    image: 'https://images.pexels.com/photos/6129652/pexels-photo-6129652.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
     alt: 'Surgical team in an operating theatre',
   },
   {
