@@ -3,6 +3,7 @@ import { Target, Eye, Heart, ShieldCheck, Microscope, Users } from 'lucide-react
 import floorPlan from '../assets/page_09.jpeg'
 import building from '../assets/page_04.jpeg'
 import corridor from '../assets/corridor.jpeg'
+import sideview from '../assets/sideview.jpeg'
 
 const values = [
   { Icon: Heart, label: 'Compassion', desc: 'Treating every patient with kindness and empathy.' },
@@ -150,6 +151,16 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="relative">
+        <img
+          src={sideview}
+          alt="CuraNova Hospital side view"
+          className="w-full h-[320px] sm:h-[420px] lg:h-[520px] object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
       </section>
     </>
   )
