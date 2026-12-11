@@ -9,7 +9,7 @@ const preview = [
     alt: 'Black medical team in a hospital corridor',
   },
   {
-    name: 'Maternity',
+    name: 'Maternity & Gynaecology',
     desc: 'Antenatal care, safe delivery and postnatal support in a caring environment.',
     image: 'https://images.pexels.com/photos/34185205/pexels-photo-34185205.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
     alt: 'Mother and newborn baby receiving care',
@@ -24,7 +24,31 @@ const preview = [
     name: 'Laboratory',
     desc: 'Comprehensive diagnostic testing with fast, accurate results.',
     image: 'https://images.pexels.com/photos/3825541/pexels-photo-3825541.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
-    alt: 'Medical laboratory professional at work',
+    alt: 'Medical laboratory professional analyzing samples',
+  },
+  {
+    name: 'Radiology & Imaging',
+    desc: 'Digital X-ray and imaging for accurate diagnosis of conditions.',
+    image: 'https://images.pexels.com/photos/8770714/pexels-photo-8770714.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Radiology imaging scan on a medical monitor',
+  },
+  {
+    name: 'Inpatient & Wards',
+    desc: 'Comfortable wards with round-the-clock nursing care and monitoring.',
+    image: 'https://images.pexels.com/photos/6129236/pexels-photo-6129236.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Black healthcare worker attending to a patient in a hospital ward',
+  },
+  {
+    name: 'Pharmacy',
+    desc: 'On-site pharmacy stocked with prescription and OTC medications.',
+    image: 'https://images.pexels.com/photos/30678215/pexels-photo-30678215.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'African pharmacist assisting customers in a pharmacy',
+  },
+  {
+    name: 'Emergency & Casualty',
+    desc: '24/7 emergency care with rapid response for all critical cases.',
+    image: 'https://images.pexels.com/photos/6129192/pexels-photo-6129192.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Black medical team providing urgent care in a hospital',
   },
 ]
 

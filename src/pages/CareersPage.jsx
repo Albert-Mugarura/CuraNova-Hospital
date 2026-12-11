@@ -8,6 +8,8 @@ const APPLY_DEADLINE = '14th December 2026'
 const jobs = [
   {
     title: 'Medical Director',
+    image: 'https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'Black doctor in a white coat',
     dept: 'Medical Services',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -28,6 +30,8 @@ const jobs = [
   },
   {
     title: 'Head of Operations',
+    image: 'https://images.pexels.com/photos/6129507/pexels-photo-6129507.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'Black medical professionals in a hospital',
     dept: 'Hospital Administration & Operations',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -47,6 +51,8 @@ const jobs = [
   },
   {
     title: 'Head of Client Experience and Customer Care',
+    image: 'https://images.pexels.com/photos/6129491/pexels-photo-6129491.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'Black healthcare professional welcoming a patient',
     dept: 'Client Experience & Public Relations',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -65,6 +71,8 @@ const jobs = [
   },
   {
     title: 'Head of Nursing',
+    image: 'https://images.pexels.com/photos/6129685/pexels-photo-6129685.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'Black nurse caring for a patient',
     dept: 'Nursing Services',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -88,6 +96,8 @@ const jobs = [
   },
   {
     title: 'Medical Officer (General Practitioner)',
+    image: 'https://images.pexels.com/photos/6129154/pexels-photo-6129154.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'Black medical team in a hospital corridor',
     dept: 'Medical Services',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -108,6 +118,8 @@ const jobs = [
   },
   {
     title: 'Nursing Officer',
+    image: 'https://images.pexels.com/photos/6129104/pexels-photo-6129104.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'Black nurse in a hospital',
     dept: 'Nursing Services',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -128,6 +140,8 @@ const jobs = [
   },
   {
     title: 'Hospital Radiographer',
+    image: 'https://images.pexels.com/photos/8770714/pexels-photo-8770714.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'Radiology imaging scan on a medical monitor',
     dept: 'Imaging & Radiology',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -148,6 +162,8 @@ const jobs = [
   },
   {
     title: 'Medical Laboratory Technician',
+    image: 'https://images.pexels.com/photos/3825541/pexels-photo-3825541.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'Medical laboratory professional analyzing samples',
     dept: 'Laboratory Services',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -168,6 +184,8 @@ const jobs = [
   },
   {
     title: 'Pharmacy Technician',
+    image: 'https://images.pexels.com/photos/30678215/pexels-photo-30678215.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    imageAlt: 'African pharmacist assisting customers in a pharmacy',
     dept: 'Pharmacy',
     type: 'Full-time',
     deadline: APPLY_DEADLINE,
@@ -199,8 +217,8 @@ function JobCard({ job }) {
         onClick={() => setOpen(!open)}
       >
         <div className="flex gap-4 items-start">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-600/25">
-            <Briefcase size={20} className="text-white" />
+          <div className="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 shadow-md border border-gray-100 bg-gray-100">
+            <img src={job.image} alt={job.imageAlt || job.title} loading="lazy" className="w-full h-full object-cover" />
           </div>
           <div>
             <h3 className="font-bold text-blue-900 text-base mb-1">{job.title}</h3>

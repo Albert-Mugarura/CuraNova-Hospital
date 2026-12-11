@@ -1,35 +1,39 @@
-import { ShieldCheck, Users, Microscope, Heart, Star, Leaf } from 'lucide-react'
-
 const reasons = [
   {
-    Icon: ShieldCheck,
     title: 'Quality Healthcare',
     desc: 'We maintain the highest standards of medical care, following international protocols and best practices.',
+    image: 'https://images.pexels.com/photos/6129154/pexels-photo-6129154.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Black medical team providing quality care in a hospital',
   },
   {
-    Icon: Users,
     title: 'Qualified Professionals',
     desc: 'Our team of experienced doctors, nurses and specialists are dedicated to your wellbeing.',
+    image: 'https://images.pexels.com/photos/6129507/pexels-photo-6129507.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Black medical professionals standing together in a hospital',
   },
   {
-    Icon: Microscope,
     title: 'Modern Equipment',
     desc: 'State-of-the-art diagnostic and treatment technology for accurate results and better outcomes.',
+    image: 'https://images.pexels.com/photos/8770714/pexels-photo-8770714.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Modern medical imaging equipment',
   },
   {
-    Icon: Heart,
     title: 'Compassionate Care',
     desc: 'Every patient is treated with kindness, dignity and respect — because you are more than a diagnosis.',
+    image: 'https://images.pexels.com/photos/6129685/pexels-photo-6129685.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Black nurse compassionately caring for a patient',
   },
   {
-    Icon: Leaf,
     title: 'Clean & Safe Environment',
     desc: 'Our facility is maintained to the highest hygiene standards for your safety and comfort.',
+    image: 'https://images.pexels.com/photos/6129236/pexels-photo-6129236.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Clean hospital ward with healthcare worker attending to a patient',
   },
   {
-    Icon: Star,
     title: 'Patient-First Approach',
     desc: 'Every decision we make is guided by what is best for the patient — always.',
+    image: 'https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop',
+    alt: 'Black doctor consulting with a patient',
   },
 ]
 
@@ -57,13 +61,18 @@ export default function WhyChooseUs() {
 
         {/* Reasons grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-          {reasons.map(({ Icon, title, desc }) => (
-            <div key={title} className="card-3d bg-white rounded-2xl p-7 border border-gray-100 group cursor-default relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-600/0 to-blue-400/0 group-hover:from-blue-600/4 group-hover:to-blue-400/4 transition-all duration-500 rounded-2xl" />
-              <div className="relative">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center mb-5 shadow-lg shadow-blue-600/25 icon-glow">
-                  <Icon size={22} className="text-white" />
-                </div>
+          {reasons.map(({ title, desc, image, alt }) => (
+            <div key={title} className="card-3d bg-white rounded-2xl border border-gray-100 group cursor-default relative overflow-hidden">
+              <div className="relative h-44 overflow-hidden">
+                <img
+                  src={image}
+                  alt={alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/30 to-transparent" />
+              </div>
+              <div className="relative p-6">
                 <h3 className="font-semibold text-blue-900 mb-2">{title}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
               </div>
