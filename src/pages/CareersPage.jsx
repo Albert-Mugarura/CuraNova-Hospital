@@ -1,57 +1,197 @@
 import PageHero from '../components/PageHero'
-import { Briefcase, Calendar, MapPin, ChevronDown, ChevronUp } from 'lucide-react'
+import { Briefcase, Calendar, MapPin, ChevronDown, ChevronUp, Phone, Mail } from 'lucide-react'
 import { useState } from 'react'
+
+const APPLY_EMAIL = 'info@curanovahospital.com'
+const APPLY_DEADLINE = '14th December 2026'
 
 const jobs = [
   {
-    title: 'Registered Nurse',
-    dept: 'General Medicine & Wards',
+    title: 'Medical Director',
+    dept: 'Medical Services',
     type: 'Full-time',
-    deadline: '31 January 2025',
-    description: 'We are looking for a qualified and compassionate Registered Nurse to join our inpatient ward team. The successful candidate will provide direct patient care, administer medications and collaborate with the medical team.',
-    qualifications: [
-      'Diploma or Degree in Nursing from a recognised institution',
-      'Valid registration with the Uganda Nurses and Midwives Council',
-      'Minimum 2 years clinical experience',
-      'Strong communication and interpersonal skills',
-      'Ability to work in a fast-paced environment',
+    deadline: APPLY_DEADLINE,
+    description: 'Lead all clinical services and establish CuraNova as a centre of medical excellence. You will build our clinical team from the ground up, set gold-standard clinical governance protocols, and champion a culture of patient safety and compassionate care. Reports to: Chief Executive Officer / Hospital Board.',
+    responsibilities: [
+      'Clinical Leadership & Strategy: Direct all clinical departments, spearhead service expansion, and align medical operations with the hospital\'s strategic goals.',
+      'Governance & Compliance: Establish clinical SOPs, infection control protocols, and quality assurance frameworks in full compliance with Ugandan health regulations.',
+      'Team Building: Partner with HR to recruit, onboard, mentor, and evaluate doctors, nurses, and allied health professionals.',
+      'Quality & Patient Safety: Monitor clinical outcomes, manage medical risks, and drive continuous quality improvement across all wards and units.',
+      'Resource & Referral Management: Ensure optimal use of medical equipment and pharmaceuticals while building strong referral networks with external specialists.',
     ],
-    how: 'Send your CV, cover letter and copies of academic certificates to muhiirespencer@gmail.com with the subject line "Application – Registered Nurse".',
+    qualifications: [
+      'Bachelor of Medicine and Bachelor of Surgery (MBChB) or equivalent (a Master\'s in a medical specialty, Healthcare Management, or MBA is an added advantage).',
+      'Full registration and a valid annual practising licence from the Uganda Medical and Dental Practitioners Council (UMDPC).',
+      'At least 5 years of post-internship clinical experience, including 2+ years in senior clinical leadership or hospital management.',
+      'Proven track record in clinical governance, quality assurance, and leading multidisciplinary teams (experience commissioning a new hospital is a major plus).',
+    ],
   },
   {
-    title: 'Laboratory Technician',
-    dept: 'Laboratory',
+    title: 'Head of Operations',
+    dept: 'Hospital Administration & Operations',
     type: 'Full-time',
-    deadline: '28 February 2025',
-    description: 'CuraNova Hospital is seeking a skilled Laboratory Technician to perform diagnostic tests, maintain laboratory equipment and ensure accurate, timely reporting of results.',
-    qualifications: [
-      'Diploma or Degree in Medical Laboratory Technology',
-      'Registration with the Allied Health Professionals Council of Uganda',
-      'Minimum 1 year laboratory experience',
-      'Attention to detail and accuracy',
-      'Knowledge of laboratory safety protocols',
+    deadline: APPLY_DEADLINE,
+    description: 'Serve as the operational backbone of CuraNova Hospital. Turn our strategic vision into smooth day-to-day workflows, ensuring financial sustainability, efficient supply chains, and seamless support services. Reports to: Chief Executive Officer / General Manager.',
+    responsibilities: [
+      'Operational Setup & Execution: Design and enforce non-clinical SOPs, patient flow workflows (registration, billing, records), and administrative systems.',
+      'Cross-Departmental Supervision: Lead and align HR, Procurement, Stores, Facilities Management, ICT, and general administration.',
+      'Financial & Resource Stewardship: Develop operational budgets, control costs, oversee vendor contracts, and prevent stock-outs of critical hospital supplies.',
+      'Infrastructure & Safety: Ensure all hospital facilities, non-medical equipment, and utilities are maintained to peak standards.',
+      'Clinical-Admin Synergy: Partner closely with the Medical Director to ensure administrative functions actively support fast, uninterrupted patient care.',
     ],
-    how: 'Send your CV, cover letter and copies of academic certificates to muhiirespencer@gmail.com with the subject line "Application – Laboratory Technician".',
+    qualifications: [
+      'Bachelor\'s degree in Business Administration, Hospital/Healthcare Management, Operations, or a related field (a Master\'s degree or MBA is an added advantage).',
+      'At least 5 years of management experience in a hospital, healthcare network, or similarly complex, high-volume service environment.',
+      'Demonstrated expertise in budgeting, supply chain/procurement, facilities management, and building operational systems from scratch.',
+    ],
   },
   {
-    title: 'Receptionist / Front Desk Officer',
-    dept: 'Administration',
+    title: 'Head of Client Experience and Customer Care',
+    dept: 'Client Experience & Public Relations',
     type: 'Full-time',
-    deadline: '15 January 2025',
-    description: 'We are looking for a professional and friendly Receptionist to be the first point of contact for patients and visitors at CuraNova Hospital.',
-    qualifications: [
-      'Diploma in Business Administration, Office Management or related field',
-      'Excellent communication and customer service skills',
-      'Proficiency in Microsoft Office (Word, Excel)',
-      'Ability to handle a busy front desk environment',
-      'Previous experience in a healthcare setting is an advantage',
+    deadline: APPLY_DEADLINE,
+    description: 'Shape our brand reputation and ensure every patient, visitor, and corporate partner experiences warmth, dignity, and responsiveness from arrival to discharge. Reports to: Chief Executive Officer / Head of Operations.',
+    responsibilities: [
+      'Service Culture & Training: Design CuraNova\'s service charter and train all clinical and non-clinical staff to deliver empathetic, patient-first care.',
+      'Front-Office & Patient Flow: Supervise reception and customer care teams to minimize wait times and eliminate service bottlenecks.',
+      'Feedback & Service Recovery: Build real-time patient feedback systems, resolve complaints swiftly, and turn insights into service improvements.',
+      'Brand, PR & Outreach: Lead community health campaigns, corporate stakeholder engagement, and public relations to position CuraNova as a trusted healthcare leader.',
     ],
-    how: 'Send your CV and cover letter to muhiirespencer@gmail.com with the subject line "Application – Receptionist".',
+    qualifications: [
+      'Bachelor\'s degree in Hospitality Management, Public Relations, Communications, Marketing, Business Administration, or a related field.',
+      'At least 4–5 years of experience leading customer experience, hospitality operations, or client relations in healthcare, hospitality, aviation, or banking.',
+      'Proven ability to design service standards, handle sensitive complaints with high emotional intelligence, and drive measurable satisfaction scores.',
+    ],
+  },
+  {
+    title: 'Head of Nursing',
+    dept: 'Nursing Services',
+    type: 'Full-time',
+    deadline: APPLY_DEADLINE,
+    description: 'Lead, supervise, and coordinate all nursing operations across the hospital. Acting as the vital link between executive management and the nursing team, you will set gold-standard clinical care protocols, mentor staff, and ensure every patient receives safe, dignified, and evidence-based care. Reports to: Chief Executive Officer / Hospital Board.',
+    responsibilities: [
+      'Clinical Leadership & Supervision: Oversee all Registered Nurses, Enrolled Nurses, and support staff to ensure nursing care meets the highest clinical and ethical standards.',
+      'Workforce & Rota Management: Plan and manage duty rosters across all units to maintain safe nurse-to-patient ratios and balanced workloads.',
+      'Patient Safety & Quality Improvement: Supervise the safe administration of medications and blood products, enforce infection control protocols, and lead continuous quality improvement initiatives.',
+      'Multidisciplinary Collaboration: Partner closely with the Medical Director, doctors, pharmacists, and M&E teams to execute individualized care plans and track clinical KPIs.',
+      'Emergency & Critical Care Readiness: Lead nursing responses during medical emergencies and ensure teams are trained to manage high-acuity patients.',
+      'Staff Development & Appraisals: Conduct regular performance evaluations, identify training gaps, and organize continuous professional development (CPD) sessions.',
+      'Resource & Budget Management: Monitor ward supplies, pharmaceuticals, and equipment usage while assisting in departmental budgeting to ensure cost-effective care.',
+    ],
+    qualifications: [
+      'Bachelor of Science in Nursing (BSN) (a Master\'s in Nursing or Healthcare Administration is an added advantage).',
+      'Full registration and a valid annual practising licence from the Uganda Nurses and Midwives Council (UNMC).',
+      'Minimum of 4 years of clinical nursing experience, including at least 2 years in a leadership or supervisory role within a busy hospital.',
+      'Hands-on experience in critical care (ICU, NICU, HDU) or Emergency Medicine.',
+      'Strong leadership, mentorship, and conflict-resolution skills; high emotional intelligence and sound decision-making in high-acuity environments.',
+    ],
+  },
+  {
+    title: 'Medical Officer (General Practitioner)',
+    dept: 'Medical Services',
+    type: 'Full-time',
+    deadline: APPLY_DEADLINE,
+    description: 'Serve as the primary point of clinical care for outpatients and inpatients. You will diagnose and treat acute illnesses, manage chronic conditions, promote preventive health, and coordinate specialist referrals to deliver holistic, patient-centred care. Reports to: Medical Director.',
+    responsibilities: [
+      'Clinical Assessment & Diagnosis: Take comprehensive patient histories, perform physical examinations, and order/interpret diagnostic tests (lab work, imaging).',
+      'Treatment & Inpatient Care: Prescribe evidence-based treatments, perform minor medical procedures, administer vaccinations, and monitor patient recovery.',
+      'Chronic Disease Management: Develop and adjust long-term care plans for patients living with conditions such as hypertension, diabetes, and asthma.',
+      'Preventive Health & Patient Education: Conduct routine health check-ups and screenings while advising patients on nutrition, lifestyle, and disease prevention.',
+      'Care Coordination: Collaborate seamlessly with nurses, pharmacists, lab teams, and external specialists to ensure continuity of care.',
+    ],
+    qualifications: [
+      'Bachelor of Medicine and Bachelor of Surgery (MBChB) from a recognized university.',
+      'Full registration and a valid annual practising licence from the Uganda Medical and Dental Practitioners Council (UMDPC).',
+      'At least 2 years of post-internship clinical experience in a reputable hospital or busy medical facility.',
+      'High clinical accuracy in prescribing, charting, and diagnostic interpretation; commitment to evidence-based medicine and continuous learning.',
+    ],
+  },
+  {
+    title: 'Nursing Officer',
+    dept: 'Nursing Services',
+    type: 'Full-time',
+    deadline: APPLY_DEADLINE,
+    description: 'Provide safe, comprehensive, and patient-centred nursing care through clinical assessment, monitoring, treatment, and health education. Work closely with the multidisciplinary healthcare team to oversee ward operations and mentor junior nursing staff. Reports to: Head of Nursing.',
+    responsibilities: [
+      'Direct Patient Care: Perform clinical nursing duties, administer treatments, and monitor patient progress in strict adherence to hospital protocols.',
+      'Ward Management & Supervision: Ensure smooth daily operations across wards/units by allocating duties to junior nursing staff and conducting performance appraisals.',
+      'Resource & Inventory Control: Maintain adequate ward stock levels for medical equipment, supplies, and pharmaceuticals while ensuring safe custody.',
+      'Patient & Family Education: Deliver clear health education, disease prevention guidance, and emotional counseling to patients and their families.',
+      'Professional Standards: Uphold the nursing code of ethics, infection prevention controls, and patient confidentiality at all times.',
+    ],
+    qualifications: [
+      'Bachelor of Science in Nursing (BSN) from a recognized university.',
+      'Full registration and a valid annual practising licence from the Uganda Nurses and Midwives Council (UNMC).',
+      'At least 2 years of clinical nursing experience in a busy inpatient or outpatient hospital setting.',
+      'Strong clinical judgment, patient assessment, and emergency response skills; compassionate, patient-first bedside manner.',
+    ],
+  },
+  {
+    title: 'Hospital Radiographer',
+    dept: 'Imaging & Radiology',
+    type: 'Full-time',
+    deadline: APPLY_DEADLINE,
+    description: 'Perform high-quality diagnostic imaging — including X-rays and Ultrasound scans — to support accurate clinical diagnoses. You will ensure strict radiation safety, maintain imaging equipment, and provide reassuring care to patients throughout their procedures. Reports to: Medical Director.',
+    responsibilities: [
+      'Diagnostic Imaging: Perform accurate X-ray and Ultrasound procedures, evaluating image quality before submitting reports to clinicians.',
+      'Patient Care & Triage: Prioritize urgent cases, explain imaging procedures clearly to patients, and ensure their comfort and dignity.',
+      'Radiation Safety: Strictly enforce radiation protection protocols to safeguard patients, visitors, and staff from unnecessary exposure.',
+      'Equipment & Quality Control: Conduct routine calibration, daily quality control checks, and preventive maintenance on imaging machines.',
+      'Records & Inventory: Maintain accurate digital imaging records (RIS/PACS) and requisition radiology consumables in a timely manner.',
+    ],
+    qualifications: [
+      'Diploma or Bachelor\'s degree in Medical Radiography from a recognized institution.',
+      'Full registration and a valid annual practising licence from the Allied Health Professionals Council (AHPC).',
+      'At least 3 years of hands-on experience performing both X-rays and Ultrasound scans.',
+      'Strong command of human anatomy, pathology, and radiographic positioning; proficiency with digital Radiology Information Systems (RIS).',
+    ],
+  },
+  {
+    title: 'Medical Laboratory Technician',
+    dept: 'Laboratory Services',
+    type: 'Full-time',
+    deadline: APPLY_DEADLINE,
+    description: 'Deliver timely, accurate diagnostic test results that guide clinical decision-making. You will collect and process specimens, operate analytical equipment, and uphold strict biosafety and quality control standards. Reports to: Medical Director.',
+    responsibilities: [
+      'Sample Processing & Analysis: Collect, label, and process biological specimens (blood, urine, tissue, etc.) and perform routine and specialized diagnostic assays.',
+      'Quality Control & Calibration: Run daily internal quality controls (IQC), calibrate laboratory analyzers, and ensure all results meet established accuracy standards.',
+      'Data Management: Record and validate test results accurately in the Laboratory Information Management System (LIMS) and flag critical values to clinicians immediately.',
+      'Biosafety & Infection Control: Maintain sterile workspaces, follow strict infection prevention protocols, and manage biohazardous waste disposal safely.',
+      'Inventory & Equipment Care: Perform routine preventive maintenance on lab equipment and track reagent stock levels to prevent testing interruptions.',
+    ],
+    qualifications: [
+      'Diploma in Medical Laboratory Technology from a recognized institution (additional specialized certifications are an added advantage).',
+      'Full registration and a valid annual practising licence from the Allied Health Professionals Council (AHPC).',
+      'At least 2 years of hands-on experience in a busy clinical diagnostic laboratory.',
+      'Exceptional analytical precision and attention to detail; strong knowledge of laboratory quality management systems and biosafety.',
+    ],
+  },
+  {
+    title: 'Pharmacy Technician',
+    dept: 'Pharmacy',
+    type: 'Full-time',
+    deadline: APPLY_DEADLINE,
+    description: 'Working under the supervision of the Pharmacist, ensure the safe, accurate, and efficient dispensing of medications. You will manage pharmacy inventory, process insurance claims, and provide attentive frontline service to patients. Reports to: Head Pharmacist / Medical Director.',
+    responsibilities: [
+      'Dispensing & Patient Support: Accurately measure, package, and label prescription medications, verify dosages, and escalate clinical drug inquiries to the Pharmacist.',
+      'Inventory & Expiry Control: Monitor daily stock levels, restock shelves, maintain cold-chain logs, and proactively remove near-expiry medications.',
+      'Insurance & Billing: Verify patient medical insurance coverage, process claims accurately, and resolve pharmacy billing queries.',
+      'Record Keeping: Maintain accurate dispensing logs and controlled-substance registers in compliance with National Drug Authority (NDA) guidelines.',
+    ],
+    qualifications: [
+      'Diploma in Pharmacy from a recognized institution.',
+      'Full registration and a valid annual practicing license from the Allied Health Professionals Council (AHPC).',
+      'At least 2 years of dispensing experience in a hospital or busy retail pharmacy.',
+      'High numerical accuracy and strong knowledge of pharmacology and medical terminology; proficiency in pharmacy inventory and billing software.',
+    ],
   },
 ]
 
 function JobCard({ job }) {
   const [open, setOpen] = useState(false)
+  const subject = encodeURIComponent(`Application - ${job.title}`)
+  const mailto = `mailto:${APPLY_EMAIL}?subject=${subject}`
+
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all">
       <button
@@ -78,26 +218,47 @@ function JobCard({ job }) {
         <div className="px-5 sm:px-7 pb-5 sm:pb-7 border-t border-gray-50">
           <div className="pt-5 space-y-5">
             <div>
-              <h4 className="font-semibold text-blue-900 text-sm mb-2">Job Description</h4>
+              <h4 className="font-semibold text-blue-900 text-sm mb-2">Role Overview</h4>
               <p className="text-gray-500 text-sm leading-relaxed">{job.description}</p>
             </div>
+            {job.responsibilities && (
+              <div>
+                <h4 className="font-semibold text-blue-900 text-sm mb-2">Key Responsibilities</h4>
+                <ul className="space-y-1.5">
+                  {job.responsibilities.map((r) => (
+                    <li key={r} className="flex gap-2 text-sm text-gray-500">
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div>
-              <h4 className="font-semibold text-blue-900 text-sm mb-2">Qualifications & Requirements</h4>
+              <h4 className="font-semibold text-blue-900 text-sm mb-2">Qualifications & Experience</h4>
               <ul className="space-y-1.5">
-                {job.qualifications.map(q => (
+                {job.qualifications.map((q) => (
                   <li key={q} className="flex gap-2 text-sm text-gray-500">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
-                    {q}
+                    <span>{q}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
               <h4 className="font-semibold text-blue-900 text-sm mb-2">How to Apply</h4>
-              <p className="text-gray-500 text-sm leading-relaxed">{job.how}</p>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                Submit a single merged PDF containing: (1) an application letter clearly indicating the position applied for,
+                (2) an updated CV with contact details of three (3) professional referees, and (3) copies of relevant academic
+                certificates and valid annual practising licences (UMDPC / UNMC / AHPC, as applicable).
+              </p>
+              <p className="text-gray-500 text-sm leading-relaxed mt-2">
+                Email your application to <a className="text-blue-700 font-medium hover:underline" href={mailto}>{APPLY_EMAIL}</a> using
+                the subject line <span className="font-medium text-gray-700">"{job.title}"</span>.
+              </p>
             </div>
             <a
-              href="mailto:muhiirespencer@gmail.com"
+              href={mailto}
               className="inline-block px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-all shadow-lg shadow-blue-600/25 hover:-translate-y-0.5"
             >
               Apply Now
@@ -115,7 +276,7 @@ export default function CareersPage() {
       <PageHero
         tag="Careers"
         title="Join Our Team"
-        subtitle="Be part of a team committed to delivering quality healthcare to the people of Uganda."
+        subtitle="Be part of a team building a hospital where modern medicine meets compassionate healing."
       />
 
       <section className="py-16 bg-white">
@@ -123,27 +284,52 @@ export default function CareersPage() {
           <div className="text-center mb-8">
             <span className="section-tag">Open Positions</span>
             <h2 className="text-3xl font-bold text-blue-900 mb-3">Current Vacancies</h2>
-            <p className="text-gray-500 max-w-lg mx-auto text-sm leading-relaxed">
-              Click on any position to view the full job description, qualifications and how to apply.
+            <p className="text-gray-500 max-w-2xl mx-auto text-sm leading-relaxed">
+              CuraNova Hospital is a modern, 100-bed healthcare facility in Kitara, Wakiso District (along the Kampala–Entebbe Highway).
+              We are seeking agile, visionary leaders and dedicated healthcare professionals to build our clinical, operational, and service foundations.
+              Click on any position to view the full details.
             </p>
+          </div>
+
+          <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5 sm:p-6 mb-8">
+            <h3 className="font-semibold text-blue-900 mb-2">How to apply (all positions)</h3>
+            <ul className="text-sm text-gray-600 space-y-1.5">
+              <li className="flex gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />Submit a <span className="font-medium text-gray-700">single merged PDF</span> containing your application letter (indicating the position), an updated CV with contact details of three (3) professional referees, and copies of relevant academic certificates and valid annual practising licences (UMDPC / UNMC / AHPC).</li>
+              <li className="flex gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />Address to: <span className="font-medium text-gray-700">The Recruitment Committee, CuraNova Hospital</span>.</li>
+              <li className="flex gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />Use the <span className="font-medium text-gray-700">exact job title</span> as your email subject.</li>
+              <li className="flex gap-2"><span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />Application deadline: <span className="font-medium text-gray-700">{APPLY_DEADLINE}</span>.</li>
+            </ul>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm">
+              <a href={`mailto:${APPLY_EMAIL}`} className="inline-flex items-center gap-2 text-blue-700 font-medium hover:underline">
+                <Mail size={15} /> {APPLY_EMAIL}
+              </a>
+              <a href="tel:+256746431489" className="inline-flex items-center gap-2 text-blue-700 font-medium hover:underline">
+                <Phone size={15} /> 0746 431 489
+              </a>
+              <a href="tel:+256790466559" className="inline-flex items-center gap-2 text-blue-700 font-medium hover:underline">
+                <Phone size={15} /> 0790 466 559
+              </a>
+            </div>
           </div>
 
           <div className="space-y-4">
-            {jobs.map(job => <JobCard key={job.title} job={job} />)}
+            {jobs.map((job) => <JobCard key={job.title} job={job} />)}
           </div>
 
-          {/* General application */}
-          <div className="mt-10 bg-gradient-to-br from-blue-900 to-blue-700 rounded-3xl p-6 sm:p-8 text-center shadow-2xl shadow-blue-900/30">
-            <h3 className="text-xl font-bold text-white mb-3">Don't see a suitable position?</h3>
+          <p className="text-xs text-gray-400 mt-8 text-center">
+            CuraNova Hospital is an equal opportunity employer. Only shortlisted candidates will be contacted.
+          </p>
+
+          <div className="mt-8 bg-gradient-to-br from-blue-900 to-blue-700 rounded-3xl p-6 sm:p-8 text-center shadow-2xl shadow-blue-900/30">
+            <h3 className="text-xl font-bold text-white mb-3">Have a question about a role?</h3>
             <p className="text-blue-200 text-sm mb-6 max-w-md mx-auto">
-              We welcome general applications from qualified healthcare professionals.
-              Send us your CV and we will keep it on file for future opportunities.
+              Reach out to our recruitment team and we’ll be happy to assist.
             </p>
             <a
-              href="mailto:muhiirespencer@gmail.com"
+              href={`mailto:${APPLY_EMAIL}`}
               className="inline-block px-7 py-3 bg-white text-blue-700 font-semibold rounded-xl hover:bg-blue-50 transition-colors shadow-lg"
             >
-              Send General Application
+              Contact Recruitment
             </a>
           </div>
         </div>
