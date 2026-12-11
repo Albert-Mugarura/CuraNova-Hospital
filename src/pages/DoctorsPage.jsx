@@ -1,6 +1,7 @@
 import PageHero from '../components/PageHero'
 import { Stethoscope, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import sittingroom from '../assets/sittingroom.jpeg'
 
 const doctors = [
   { name: 'Dr. Sarah Nakato', specialty: 'General Physician', dept: 'General Medicine', exp: '10+ years', days: 'Mon – Fri' },
@@ -80,6 +81,16 @@ export default function DoctorsPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="relative">
+        <img
+          src={sittingroom}
+          alt="CuraNova Hospital sitting room"
+          className="w-full h-[320px] sm:h-[420px] lg:h-[520px] object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
       </section>
     </>
   )
