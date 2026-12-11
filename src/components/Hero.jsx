@@ -1,13 +1,7 @@
 import { ArrowRight, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import buildingExterior from '../assets/page_04.jpeg'
-
-const stats = [
-  { number: '24/7', label: 'Emergency Care' },
-  { number: '8+', label: 'Medical Services' },
-  { number: '100%', label: 'Patient Focused' },
-  { number: '5 Star', label: 'Quality Standard' },
-]
+import frontView from '../assets/frontview.jpeg'
 
 export default function Hero() {
   return (
@@ -62,17 +56,22 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right — stats grid */}
-        <div className="grid grid-cols-2 gap-4 fade-up-delay-2">
-          {stats.map(({ number, label }) => (
-            <div
-              key={label}
-              className="glass rounded-2xl p-7 text-center card-3d hover:bg-white/12 transition-all cursor-default"
-            >
-              <p className="text-4xl font-bold text-white mb-2">{number}</p>
-              <p className="text-blue-200 text-sm font-medium">{label}</p>
+        {/* Right — front view photo */}
+        <div className="fade-up-delay-2">
+          <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-blue-950/50 border border-white/15 img-zoom">
+            <img
+              src={frontView}
+              alt="CuraNova Hospital front view"
+              className="w-full h-[320px] sm:h-[420px] object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-blue-950/45 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4">
+              <div className="glass rounded-xl px-4 py-3">
+                <p className="text-white font-semibold text-sm">CuraNova Hospital</p>
+                <p className="text-blue-200 text-xs mt-0.5">Kitara, Wakiso District (Kampala–Entebbe Highway)</p>
+              </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
 

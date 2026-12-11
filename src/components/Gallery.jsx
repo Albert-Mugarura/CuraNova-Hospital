@@ -1,38 +1,27 @@
 import { useState } from 'react'
 import { X, ZoomIn } from 'lucide-react'
 
-// Only images confirmed to exist in assets/
-import p02 from '../assets/page_02.jpeg'
-import p03 from '../assets/page_03.jpeg'
-import p04 from '../assets/page_04.jpeg'
-import p05 from '../assets/page_05.jpeg'
-import p06 from '../assets/page_06.jpeg'
-import p07 from '../assets/page_07.jpeg'
-import p08 from '../assets/page_08.jpeg'
-import p10 from '../assets/page_10.jpeg'
-import p11 from '../assets/page_11.jpeg'
-import p12 from '../assets/page_12.jpeg'
-import p13 from '../assets/page_13.jpeg'
-import p14 from '../assets/page_14.jpeg'
+import frontview from '../assets/frontview.jpeg'
+import sideviewday from '../assets/sideviewday.jpeg'
+import sideview from '../assets/sideview.jpeg'
+import nightview from '../assets/nightview.jpeg'
+import corridor from '../assets/corridor.jpeg'
+import sittingroom from '../assets/sittingroom.jpeg'
+import reception from '../assets/reception.jpeg'
 
 // Exterior — building shots, facades, signage
 const exterior = [
-  { src: p02, label: 'Building — Day View' },
-  { src: p04, label: 'Main Entrance' },
-  { src: p05, label: 'Front Facade' },
-  { src: p03, label: 'Building — Dusk' },
-  { src: p06, label: 'Night Illumination' },
-  { src: p07, label: 'Signage — Night' },
-  { src: p08, label: 'Full Building — Night' },
+  { src: frontview, label: 'Front View' },
+  { src: sideviewday, label: 'Side View (Day)' },
+  { src: sideview, label: 'Side View' },
+  { src: nightview, label: 'Night View' },
 ]
 
 // Interior — reception, wards, corridors
 const interior = [
-  { src: p10, label: 'Waiting Area' },
-  { src: p11, label: 'Reception Desk' },
-  { src: p12, label: 'Reception Counter' },
-  { src: p13, label: 'Patient Corridor' },
-  { src: p14, label: 'Private Ward' },
+  { src: reception, label: 'Reception' },
+  { src: sittingroom, label: 'Sitting Room' },
+  { src: corridor, label: 'Corridor' },
 ]
 
 const tabs = { All: [...exterior, ...interior], Exterior: exterior, Interior: interior }
@@ -53,7 +42,7 @@ export default function Gallery() {
           <span className="section-tag">Our Facility</span>
           <h2 className="text-3xl md:text-4xl font-bold text-blue-900 mb-3">Inside CuraNova</h2>
           <p className="text-gray-500 max-w-lg mx-auto text-sm leading-relaxed">
-            A visual tour from the striking exterior to the carefully designed interior spaces.
+            A visual tour of CuraNova Hospital — from the exterior to the carefully designed interior spaces.
           </p>
         </div>
 
