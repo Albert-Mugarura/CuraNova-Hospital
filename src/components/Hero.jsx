@@ -1,7 +1,7 @@
 import { ArrowRight, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import buildingExterior from '../assets/page_04.jpeg'
-import frontView from '../assets/frontview.jpeg'
+import nightView from '../assets/nightview.jpeg'
 
 export default function Hero() {
   return (
@@ -56,12 +56,12 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right — front view photo */}
+        {/* Right — night view photo */}
         <div className="fade-up-delay-2">
           <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-blue-950/50 border border-white/15 img-zoom">
             <img
-              src={frontView}
-              alt="CuraNova Hospital front view"
+              src={nightView}
+              alt="CuraNova Hospital night view"
               className="w-full h-[320px] sm:h-[420px] object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-blue-950/45 via-transparent to-transparent" />

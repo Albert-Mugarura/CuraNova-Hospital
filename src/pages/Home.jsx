@@ -3,7 +3,7 @@ import DepartmentsPreview from '../components/DepartmentsPreview'
 import DoctorsPreview from '../components/DoctorsPreview'
 import WhyChooseUs from '../components/WhyChooseUs'
 import HomeContact from '../components/HomeContact'
-import nightview from '../assets/nightview.jpeg'
+import frontview from '../assets/frontview.jpeg'
 import goodsideview from '../assets/goodsideview.jpeg'
 import sideview from '../assets/sideview.jpeg'
 
@@ -35,8 +35,8 @@ export default function Home() {
       <HomeContact />
       <section className="relative">
         <img
-          src={nightview}
-          alt="CuraNova Hospital night view"
+          src={frontview}
+          alt="CuraNova Hospital front view"
           className="w-full h-[320px] sm:h-[420px] lg:h-[520px] object-cover"
           loading="lazy"
         />
