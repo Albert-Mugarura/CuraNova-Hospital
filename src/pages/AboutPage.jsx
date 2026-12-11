@@ -2,6 +2,7 @@ import PageHero from '../components/PageHero'
 import { Target, Eye, Heart, ShieldCheck, Microscope, Users } from 'lucide-react'
 import floorPlan from '../assets/page_09.jpeg'
 import building from '../assets/page_04.jpeg'
+import corridor from '../assets/corridor.jpeg'
 
 const values = [
   { Icon: Heart, label: 'Compassion', desc: 'Treating every patient with kindness and empathy.' },
@@ -118,6 +119,16 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="relative">
+        <img
+          src={corridor}
+          alt="CuraNova Hospital corridor"
+          className="w-full h-[320px] sm:h-[420px] lg:h-[520px] object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
       </section>
 
       {/* Values */}
