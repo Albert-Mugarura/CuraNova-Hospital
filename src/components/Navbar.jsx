@@ -77,16 +77,6 @@ export default function Navbar() {
             >
               Book Appointment
             </NavLink>
-            <NavLink
-              to="/login"
-              className={`px-4 py-2.5 text-sm font-semibold rounded-xl border transition-all ${
-                solid
-                  ? 'border-blue-200 text-blue-700 hover:bg-blue-50'
-                  : 'border-white/30 text-white hover:bg-white/10'
-              }`}
-            >
-              Login
-            </NavLink>
           </li>
         </ul>
 
@@ -124,13 +114,6 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             >
               Book Appointment
-            </NavLink>
-            <NavLink
-              to="/login"
-              className="flex-1 px-4 py-3 border border-blue-200 text-blue-700 rounded-xl font-semibold text-sm text-center hover:bg-blue-50 transition-colors"
-              onClick={() => setOpen(false)}
-            >
-              Login
             </NavLink>
           </div>
         </div>

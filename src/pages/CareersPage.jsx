@@ -1,7 +1,6 @@
 import PageHero from '../components/PageHero'
-import { Briefcase, Calendar, MapPin, ChevronDown, ChevronUp, Phone, Mail, X, Upload, CheckCircle, AlertCircle } from 'lucide-react'
+import { Briefcase, Calendar, MapPin, ChevronDown, ChevronUp, Phone, Mail } from 'lucide-react'
 import { useState } from 'react'
-import { supabase } from '../lib/supabase'
 
 const APPLY_EMAIL = 'info@curanovahospital.com'
 const APPLY_DEADLINE = '14th December 2026'
@@ -206,196 +205,10 @@ const jobs = [
   },
 ]
 
-function safeFileName(name) {
-  return name.replace(/[^a-zA-Z0-9._-]/g, '_')
-}
-
-async function uploadPdf(file, folder) {
-  const path = `${folder}/${Date.now()}-${safeFileName(file.name)}`
-  const { error } = await supabase.storage.from('applications').upload(path, file, {
-    contentType: file.type || 'application/pdf',
-    upsert: false,
-  })
-  if (error) throw error
-  return path
-}
-
-function ApplyModal({ job, onClose }) {
-  const [form, setForm] = useState({
-    full_name: '',
-    email: '',
-    phone: '',
-    qualifications: '',
-    experience: '',
-    cover_letter: '',
-  })
-  const [cvFile, setCvFile] = useState(null)
-  const [docsFile, setDocsFile] = useState(null)
-  const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState('')
-  const [done, setDone] = useState(false)
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setError('')
-
-    if (!supabase) {
-      setError('Application system is not connected yet. Please try again later.')
-      return
-    }
-    if (!cvFile) {
-      setError('Please upload your CV (PDF).')
-      return
-    }
-    if (cvFile.type !== 'application/pdf') {
-      setError('CV must be a PDF file.')
-      return
-    }
-    if (docsFile && docsFile.type !== 'application/pdf') {
-      setError('Academic documents must be a PDF file.')
-      return
-    }
-
-    setSubmitting(true)
-    try {
-      const folder = `${safeFileName(job.title)}/${safeFileName(form.full_name || 'applicant')}`
-      const cv_path = await uploadPdf(cvFile, folder)
-      const documents_path = docsFile ? await uploadPdf(docsFile, folder) : null
-
-      const { error: insertError } = await supabase.from('applications').insert({
-        position: job.title,
-        full_name: form.full_name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        qualifications: form.qualifications.trim(),
-        experience: form.experience.trim(),
-        cover_letter: form.cover_letter.trim(),
-        cv_path,
-        documents_path,
-        status: 'New',
-      })
-      if (insertError) throw insertError
-
-      setDone(true)
-    } catch (err) {
-      setError(err.message || 'Failed to submit application. Please try again.')
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        <div className="flex items-start justify-between gap-4 p-5 border-b border-gray-100">
-          <div>
-            <h3 className="text-lg font-bold text-blue-900">Apply for {job.title}</h3>
-            <p className="text-sm text-gray-500 mt-1">Submit your application directly through CuraNova Hospital.</p>
-          </div>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500">
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="p-5">
-          {done ? (
-            <div className="py-8 text-center">
-              <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle className="text-green-600" size={28} />
-              </div>
-              <h4 className="text-xl font-bold text-blue-900 mb-2">Application submitted</h4>
-              <p className="text-gray-600 text-sm max-w-md mx-auto">
-                Thank you for applying for <span className="font-medium">{job.title}</span>. Your application has been received by CuraNova Hospital. Our recruitment team will contact shortlisted candidates.
-              </p>
-              <button onClick={onClose} className="mt-6 px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700">
-                Close
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {error && (
-                <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-700 text-sm">
-                  <AlertCircle size={16} className="mt-0.5 flex-shrink-0" />
-                  <span>{error}</span>
-                </div>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Full name *</label>
-                  <input required value={form.full_name} onChange={e => setForm({ ...form, full_name: e.target.value })} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500" placeholder="Your full name" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
-                  <input required type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500" placeholder="you@example.com" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Phone number *</label>
-                  <input required value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500" placeholder="07XX XXX XXX" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Position applied for</label>
-                  <input value={job.title} readOnly className="w-full border border-gray-200 bg-gray-50 rounded-xl px-3 py-2.5 text-sm text-gray-700" />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Qualifications *</label>
-                <textarea required value={form.qualifications} onChange={e => setForm({ ...form, qualifications: e.target.value })} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500 min-h-20" placeholder="Your academic qualifications and licences" />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Experience *</label>
-                <textarea required value={form.experience} onChange={e => setForm({ ...form, experience: e.target.value })} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500 min-h-20" placeholder="Relevant work experience" />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Cover letter (optional)</label>
-                <textarea value={form.cover_letter} onChange={e => setForm({ ...form, cover_letter: e.target.value })} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500 min-h-24" placeholder="Brief cover letter" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">CV (PDF) *</label>
-                  <label className="flex items-center gap-2 w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm cursor-pointer hover:bg-gray-50">
-                    <Upload size={16} className="text-gray-400" />
-                    <span className="text-gray-600 truncate">{cvFile ? cvFile.name : 'Upload CV (PDF)'}</span>
-                    <input type="file" accept="application/pdf,.pdf" className="hidden" onChange={e => setCvFile(e.target.files?.[0] || null)} />
-                  </label>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Academic documents (PDF)</label>
-                  <label className="flex items-center gap-2 w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm cursor-pointer hover:bg-gray-50">
-                    <Upload size={16} className="text-gray-400" />
-                    <span className="text-gray-600 truncate">{docsFile ? docsFile.name : 'Upload documents (PDF)'}</span>
-                    <input type="file" accept="application/pdf,.pdf" className="hidden" onChange={e => setDocsFile(e.target.files?.[0] || null)} />
-                  </label>
-                </div>
-              </div>
-
-              <p className="text-xs text-gray-500">By submitting, you confirm the information provided is accurate. Your documents will be reviewed by the CuraNova recruitment team.</p>
-
-              <div className="flex items-center gap-3 pt-2">
-                <button type="submit" disabled={submitting} className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold rounded-xl transition-all">
-                  {submitting ? 'Submitting...' : 'Submit Application'}
-                </button>
-                <button type="button" onClick={onClose} className="px-5 py-2.5 bg-gray-100 text-gray-700 text-sm font-medium rounded-xl hover:bg-gray-200">
-                  Cancel
-                </button>
-              </div>
-            </form>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function JobCard({ job, onApply }) {
+function JobCard({ job }) {
   const [open, setOpen] = useState(false)
+  const subject = encodeURIComponent(`Application - ${job.title}`)
+  const mailto = `mailto:${APPLY_EMAIL}?subject=${subject}`
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all">
@@ -453,15 +266,21 @@ function JobCard({ job, onApply }) {
             <div>
               <h4 className="font-semibold text-blue-900 text-sm mb-2">How to Apply</h4>
               <p className="text-gray-500 text-sm leading-relaxed">
-                Apply online using the <span className="font-medium text-gray-700">Apply Now</span> button below. Submit your application details and upload your CV (PDF). You may also upload a single merged PDF containing your academic certificates and valid annual practising licences (UMDPC / UNMC / AHPC, as applicable).
+                Submit a single merged PDF containing: (1) an application letter clearly indicating the position applied for,
+                (2) an updated CV with contact details of three (3) professional referees, and (3) copies of relevant academic
+                certificates and valid annual practising licences (UMDPC / UNMC / AHPC, as applicable).
+              </p>
+              <p className="text-gray-500 text-sm leading-relaxed mt-2">
+                Email your application to <a className="text-blue-700 font-medium hover:underline" href={mailto}>{APPLY_EMAIL}</a> using
+                the subject line <span className="font-medium text-gray-700">{job.title}</span>.
               </p>
             </div>
-            <button
-              onClick={() => onApply(job)}
+            <a
+              href={mailto}
               className="inline-block px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-all shadow-lg shadow-blue-600/25 hover:-translate-y-0.5"
             >
               Apply Now
-            </button>
+            </a>
           </div>
         </div>
       )}
@@ -470,8 +289,6 @@ function JobCard({ job, onApply }) {
 }
 
 export default function CareersPage() {
-  const [applyJob, setApplyJob] = useState(null)
-
   return (
     <>
       <PageHero
@@ -488,7 +305,7 @@ export default function CareersPage() {
             <p className="text-gray-500 max-w-2xl mx-auto text-sm leading-relaxed">
               CuraNova Hospital is a modern, 100-bed healthcare facility in Kitara, Wakiso District (along the Kampala-Entebbe Highway).
               We are seeking agile, visionary leaders and dedicated healthcare professionals to build our clinical, operational, and service foundations.
-              Click on any position to view the full details and apply online.
+              Click on any position to view the full details.
             </p>
           </div>
 
@@ -497,15 +314,15 @@ export default function CareersPage() {
             <ul className="text-sm text-gray-600 space-y-3">
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
-                <span>Click <span className="font-medium text-gray-700">Apply Now</span> on the position you want and complete the online application form.</span>
+                <span>Submit a <span className="font-medium text-gray-700">single merged PDF</span> containing your application letter (indicating the position), an updated CV with contact details of three (3) professional referees, and copies of relevant academic certificates and valid annual practising licences (UMDPC / UNMC / AHPC).</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
-                <span>Upload your <span className="font-medium text-gray-700">CV (PDF)</span> and a single merged PDF of your academic certificates and valid annual practising licences (UMDPC / UNMC / AHPC, as applicable).</span>
+                <span>Address to: <span className="font-medium text-gray-700">The Recruitment Committee, CuraNova Hospital</span>.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
-                <span>Applications are reviewed by the CuraNova recruitment team through the admin portal. Shortlisted candidates will be contacted.</span>
+                <span>Use the <span className="font-medium text-gray-700">exact job title</span> as your email subject.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
@@ -526,7 +343,7 @@ export default function CareersPage() {
           </div>
 
           <div className="space-y-4">
-            {jobs.map((job) => <JobCard key={job.title} job={job} onApply={setApplyJob} />)}
+            {jobs.map((job) => <JobCard key={job.title} job={job} />)}
           </div>
 
           <p className="text-xs text-gray-400 mt-8 text-center">
@@ -536,7 +353,7 @@ export default function CareersPage() {
           <div className="mt-8 bg-gradient-to-br from-blue-900 to-blue-700 rounded-3xl p-6 sm:p-8 text-center shadow-2xl shadow-blue-900/30">
             <h3 className="text-xl font-bold text-white mb-3">Have a question about a role?</h3>
             <p className="text-blue-200 text-sm mb-6 max-w-md mx-auto">
-              Reach out to our recruitment team and we'll be happy to assist.
+              Reach out to our recruitment team and we will be happy to assist.
             </p>
             <a
               href={`mailto:${APPLY_EMAIL}`}
@@ -547,8 +364,6 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
-
-      {applyJob && <ApplyModal job={applyJob} onClose={() => setApplyJob(null)} />}
     </>
   )
 }

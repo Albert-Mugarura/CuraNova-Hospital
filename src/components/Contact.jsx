@@ -1,6 +1,4 @@
-import { useState } from 'react'
-import { Phone, Mail, MapPin, Clock, CheckCircle, AlertCircle } from 'lucide-react'
-import { supabase } from '../lib/supabase'
+import { Phone, Mail, MapPin, Clock } from 'lucide-react'
 
 const contactInfo = [
   { Icon: Phone, label: 'Phone', value: '0746 431 489', href: 'tel:+256746431489' },
@@ -11,39 +9,6 @@ const contactInfo = [
 ]
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', subject: '', message: '' })
-  const [submitting, setSubmitting] = useState(false)
-  const [status, setStatus] = useState({ type: '', message: '' })
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setStatus({ type: '', message: '' })
-
-    if (!supabase) {
-      setStatus({ type: 'error', message: 'Message service is not connected yet. Please call or email us directly.' })
-      return
-    }
-
-    setSubmitting(true)
-    try {
-      const { error } = await supabase.from('enquiries').insert({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        subject: form.subject.trim() || 'Website enquiry',
-        message: form.message.trim(),
-        status: 'new',
-      })
-      if (error) throw error
-      setStatus({ type: 'success', message: 'Your message has been sent. We will get back to you soon.' })
-      setForm({ name: '', phone: '', email: '', subject: '', message: '' })
-    } catch (err) {
-      setStatus({ type: 'error', message: err.message || 'Failed to send message. Please try again.' })
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
   return (
     <section id="contact" className="py-16 relative overflow-hidden">
 
@@ -90,86 +55,36 @@ export default function Contact() {
             ))}
           </div>
 
-          {/* Form */}
-          <form className="glass rounded-3xl p-6 sm:p-8 space-y-5" onSubmit={handleSubmit}>
-            {status.message && (
-              <div className={`flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${status.type === 'success' ? 'bg-green-500/15 border border-green-300/30 text-green-100' : 'bg-red-500/15 border border-red-300/30 text-red-100'}`}>
-                {status.type === 'success' ? <CheckCircle size={16} className="mt-0.5 flex-shrink-0" /> : <AlertCircle size={16} className="mt-0.5 flex-shrink-0" />}
-                <span>{status.message}</span>
-              </div>
-            )}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="text-blue-200 text-xs font-semibold uppercase tracking-wider block mb-2">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={e => setForm({ ...form, name: e.target.value })}
-                  placeholder="John Doe"
-                  className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300/50 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition-all text-sm"
-                />
-              </div>
-              <div>
-                <label className="text-blue-200 text-xs font-semibold uppercase tracking-wider block mb-2">
-                  Phone
-                </label>
-                <input
-                  type="tel"
-                  value={form.phone}
-                  onChange={e => setForm({ ...form, phone: e.target.value })}
-                  placeholder="07XX XXX XXX"
-                  className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300/50 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition-all text-sm"
-                />
-              </div>
-            </div>
+          {/* Direct email card */}
+          <div className="glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <label className="text-blue-200 text-xs font-semibold uppercase tracking-wider block mb-2">
-                Email
-              </label>
-              <input
-                type="email"
-                value={form.email}
-                onChange={e => setForm({ ...form, email: e.target.value })}
-                placeholder="you@example.com"
-                className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300/50 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition-all text-sm"
-              />
+              <span className="section-tag-light">Email Us</span>
+              <h3 className="text-2xl font-bold text-white mt-4 mb-3">We are ready to help</h3>
+              <p className="text-blue-200 text-sm leading-relaxed mb-6 max-w-md">
+                For appointments, medical enquiries, visits or general questions, email our hospital team. We will respond as soon as possible.
+              </p>
             </div>
-            <div>
-              <label className="text-blue-200 text-xs font-semibold uppercase tracking-wider block mb-2">
-                Subject
-              </label>
-              <input
-                type="text"
-                value={form.subject}
-                onChange={e => setForm({ ...form, subject: e.target.value })}
-                placeholder="How can we help?"
-                className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300/50 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition-all text-sm"
-              />
+
+            <div className="space-y-3">
+              <a
+                href="mailto:info@curanovahospital.com"
+                className="w-full flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-4 rounded-xl transition-all shadow-xl shadow-blue-600/30 hover:-translate-y-0.5"
+              >
+                <Mail size={18} /> Email info@curanovahospital.com
+              </a>
+              <div className="grid grid-cols-2 gap-3">
+                <a href="tel:+256746431489" className="flex items-center justify-center gap-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium py-3 hover:bg-white/15 transition-colors">
+                  <Phone size={15} /> 0746 431 489
+                </a>
+                <a href="tel:+256790466559" className="flex items-center justify-center gap-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium py-3 hover:bg-white/15 transition-colors">
+                  <Phone size={15} /> 0790 466 559
+                </a>
+              </div>
+              <p className="text-center text-blue-300 text-xs pt-2">
+                For emergencies, please call us immediately or visit the hospital.
+              </p>
             </div>
-            <div>
-              <label className="text-blue-200 text-xs font-semibold uppercase tracking-wider block mb-2">
-                Message
-              </label>
-              <textarea
-                rows={4}
-                required
-                value={form.message}
-                onChange={e => setForm({ ...form, message: e.target.value })}
-                placeholder="How can we help you?"
-                className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300/50 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition-all resize-none text-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white font-semibold py-3.5 rounded-xl transition-all shadow-xl shadow-blue-600/30 hover:shadow-blue-500/50 hover:-translate-y-0.5"
-            >
-              {submitting ? 'Sending...' : 'Send Message'}
-            </button>
-          </form>
+          </div>
         </div>
       </div>
     </section>
