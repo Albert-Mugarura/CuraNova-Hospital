@@ -6,7 +6,7 @@ import HomeContact from '../components/HomeContact'
 import nightview from '../assets/nightview.jpeg'
 import goodsideview from '../assets/goodsideview.jpeg'
 import sideview from '../assets/sideview.jpeg'
-import reception from '../assets/reception.jpeg'
+import reception from '../assets/reception1.jpeg'
 
 export default function Home() {
   return (

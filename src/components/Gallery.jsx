@@ -7,7 +7,7 @@ import sideview from '../assets/sideview.jpeg'
 import nightview from '../assets/nightview.jpeg'
 import corridor from '../assets/corridor.jpeg'
 import sittingroom from '../assets/sittingroom.jpeg'
-import reception from '../assets/reception.jpeg'
+import reception from '../assets/reception1.jpeg'
 
 // Exterior — building shots, facades, signage
 const exterior = [
