@@ -79,14 +79,27 @@ create policy "Public read published news" on public.news for select using (publ
 create policy "Public insert applications" on public.applications for insert with check (true);
 create policy "Public insert enquiries" on public.enquiries for insert with check (true);
 
+-- Helper to avoid RLS recursion on profiles
+create or replace function public.is_admin()
+returns boolean
+language sql
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role = 'admin'
+  );
+$$;
+
 -- Profiles: users can read their own profile; admins can manage profiles
 create policy "Users can read own profile" on public.profiles
   for select
   using (auth.uid() = id);
 
 create policy "Admins manage profiles" on public.profiles for all
-  using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
-  with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+  using (public.is_admin())
+  with check (public.is_admin());
 
 create policy "Admins manage jobs" on public.jobs for all
   using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
