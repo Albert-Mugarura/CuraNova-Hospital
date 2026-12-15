@@ -79,7 +79,11 @@ create policy "Public read published news" on public.news for select using (publ
 create policy "Public insert applications" on public.applications for insert with check (true);
 create policy "Public insert enquiries" on public.enquiries for insert with check (true);
 
--- Admin-only full access (admin = row in profiles with role admin)
+-- Profiles: users can read their own profile; admins can manage profiles
+create policy "Users can read own profile" on public.profiles
+  for select
+  using (auth.uid() = id);
+
 create policy "Admins manage profiles" on public.profiles for all
   using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
   with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
