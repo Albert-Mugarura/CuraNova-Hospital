@@ -1,7 +1,9 @@
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 
-export default function ProtectedRoute({ children }) {
+const STAFF_ROLES = ['super_admin', 'admin', 'hr', 'receptionist', 'content_manager']
+
+export default function ProtectedRoute({ children, roles }) {
   const { user, profile, loading, configured } = useAuth()
 
   if (loading) {
@@ -17,11 +19,16 @@ export default function ProtectedRoute({ children }) {
   }
 
   if (!profile) {
-    return <div className="min-h-screen flex items-center justify-center text-gray-600 px-6 text-center">Your account is signed in but has no admin profile yet. Add a row in the <span className="font-semibold">&nbsp;profiles&nbsp;</span> table with role = admin.</div>
+    return <div className="min-h-screen flex items-center justify-center text-gray-600 px-6 text-center">Your account is signed in but has no profile yet. Ask the Super Admin to add your profile in the system.</div>
   }
 
-  if (profile.role !== 'admin') {
-    return <Navigate to="/login" replace />
+  if (profile.is_active === false) {
+    return <div className="min-h-screen flex items-center justify-center text-gray-600 px-6 text-center">Your account is disabled. Contact the Super Admin.</div>
+  }
+
+  const allowed = roles && roles.length > 0 ? roles : STAFF_ROLES
+  if (!allowed.includes(profile.role)) {
+    return <Navigate to="/admin" replace />
   }
 
   return children

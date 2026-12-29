@@ -1,35 +1,30 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { User, Shield, Eye, EyeOff } from 'lucide-react'
+import { Shield, Eye, EyeOff } from 'lucide-react'
 import logo from '../assets/logo.jpeg'
 import { useAuth } from '../lib/auth'
 
 export default function LoginPage() {
-  const [role, setRole] = useState('admin')
   const [showPass, setShowPass] = useState(false)
   const [email, setEmail] = useState('info@curanovahospital.com')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const { signIn, user, isAdmin, configured, loading } = useAuth()
+  const { signIn, user, isStaff, configured, loading } = useAuth()
   const navigate = useNavigate()
 
   useEffect(() => {
-    if (!loading && user && isAdmin) {
+    if (!loading && user && isStaff) {
       navigate('/admin', { replace: true })
     }
-  }, [loading, user, isAdmin, navigate])
+  }, [loading, user, isStaff, navigate])
 
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
 
     if (!configured) {
-      setError('Admin login is not connected yet. Please configure Supabase first.')
-      return
-    }
-    if (role !== 'admin') {
-      setError('Patient portal login is not active yet. Please use Admin Login.')
+      setError('Hospital system login is not connected yet. Please configure Supabase first.')
       return
     }
 
@@ -57,47 +52,24 @@ export default function LoginPage() {
             </div>
             <div className="text-left">
               <span className="text-white font-bold text-xl block">CuraNova</span>
-              <span className="text-blue-300 text-sm">Hospital Portal</span>
+              <span className="text-blue-300 text-sm">Hospital System</span>
             </div>
           </Link>
         </div>
 
         <div className="glass rounded-3xl p-8 shadow-2xl">
-          <div className="flex gap-2 mb-8 bg-white/5 rounded-xl p-1">
-            <button
-              onClick={() => setRole('patient')}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all ${
-                role === 'patient'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30'
-                  : 'text-blue-200 hover:text-white'
-              }`}
-            >
-              <User size={16} /> Patient Login
-            </button>
-            <button
-              onClick={() => setRole('admin')}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all ${
-                role === 'admin'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30'
-                  : 'text-blue-200 hover:text-white'
-              }`}
-            >
-              <Shield size={16} /> Admin Login
-            </button>
+          <div className="w-12 h-12 rounded-xl bg-blue-600/80 flex items-center justify-center mb-5 shadow-lg shadow-blue-600/30">
+            <Shield size={22} className="text-white" />
           </div>
 
-          <h2 className="text-white font-bold text-xl mb-1">
-            {role === 'patient' ? 'Patient Portal' : 'Administrator Portal'}
-          </h2>
+          <h2 className="text-white font-bold text-xl mb-1">Staff Login</h2>
           <p className="text-blue-300 text-sm mb-7">
-            {role === 'patient'
-              ? 'Access your appointments, records and test results.'
-              : 'Manage hospital operations, vacancies, enquiries and website content.'}
+            Authorised CuraNova Hospital staff only.
           </p>
 
-          {!configured && role === 'admin' && (
+          {!configured && (
             <div className="mb-4 rounded-xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-amber-100 text-xs leading-relaxed">
-              Supabase is not configured yet. Add <span className="font-semibold">VITE_SUPABASE_URL</span> and <span className="font-semibold">VITE_SUPABASE_ANON_KEY</span> to connect the admin portal.
+              Supabase is not configured yet. Add <span className="font-semibold">VITE_SUPABASE_URL</span> and <span className="font-semibold">VITE_SUPABASE_ANON_KEY</span> to connect the hospital system.
             </div>
           )}
 
@@ -110,14 +82,15 @@ export default function LoginPage() {
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
               <label className="text-blue-200 text-xs font-semibold uppercase tracking-wider block mb-2">
-                {role === 'patient' ? 'Patient ID or Email' : 'Admin Email'}
+                Staff Email
               </label>
               <input
-                type={role === 'admin' ? 'email' : 'text'}
+                type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={role === 'patient' ? 'Enter your ID or email' : 'info@curanovahospital.com'}
+                placeholder="info@curanovahospital.com"
                 className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300/50 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition-all text-sm"
+                required
               />
             </div>
 
@@ -132,6 +105,7 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 pr-12 text-white placeholder-blue-300/50 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition-all text-sm"
+                  required
                 />
                 <button
                   type="button"
@@ -148,15 +122,9 @@ export default function LoginPage() {
               disabled={submitting}
               className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white font-semibold py-3.5 rounded-xl transition-all shadow-xl shadow-blue-600/30 hover:shadow-blue-500/50 hover:-translate-y-0.5 text-sm mt-2"
             >
-              {submitting ? 'Signing in...' : (role === 'patient' ? 'Sign In to Patient Portal' : 'Sign In to Admin Portal')}
+              {submitting ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
-
-          {role === 'patient' && (
-            <p className="text-center text-blue-300 text-xs mt-6">
-              Patient portal access will be provided by the hospital.
-            </p>
-          )}
         </div>
 
         <p className="text-center text-blue-400 text-xs mt-6">

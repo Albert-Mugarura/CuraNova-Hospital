@@ -3,6 +3,8 @@ import { supabase, supabaseConfigured } from './supabase'
 
 const AuthContext = createContext(null)
 
+const STAFF_ROLES = ['super_admin', 'admin', 'hr', 'receptionist', 'content_manager']
+
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
@@ -16,21 +18,27 @@ export function AuthProvider({ children }) {
 
     let mounted = true
 
+    async function loadProfile(userId) {
+      const { data } = await supabase
+        .from('profiles')
+        .select('id, email, role, full_name, is_active')
+        .eq('id', userId)
+        .maybeSingle()
+      return data ?? null
+    }
+
     async function load() {
       const { data } = await supabase.auth.getSession()
       if (!mounted) return
-      setSession(data.session ?? null)
-      if (data.session?.user) {
-        const { data: p } = await supabase
-          .from('profiles')
-          .select('id, email, role, full_name')
-          .eq('id', data.session.user.id)
-          .maybeSingle()
-        if (mounted) setProfile(p ?? null)
+      const nextSession = data.session ?? null
+      setSession(nextSession)
+      if (nextSession?.user) {
+        const p = await loadProfile(nextSession.user.id)
+        if (mounted) setProfile(p)
       } else {
         setProfile(null)
       }
-      setLoading(false)
+      if (mounted) setLoading(false)
     }
 
     load()
@@ -38,12 +46,8 @@ export function AuthProvider({ children }) {
     const { data: sub } = supabase.auth.onAuthStateChange(async (_event, newSession) => {
       setSession(newSession)
       if (newSession?.user) {
-        const { data: p } = await supabase
-          .from('profiles')
-          .select('id, email, role, full_name')
-          .eq('id', newSession.user.id)
-          .maybeSingle()
-        setProfile(p ?? null)
+        const p = await loadProfile(newSession.user.id)
+        setProfile(p)
       } else {
         setProfile(null)
       }
@@ -70,11 +74,25 @@ export function AuthProvider({ children }) {
     setSession(null)
   }
 
+  const role = profile?.role ?? null
+  const isActive = profile?.is_active !== false
+  const isSuperAdmin = role === 'super_admin' && isActive
+  const isAdmin = (role === 'admin' || role === 'super_admin') && isActive
+  const isStaff = !!role && STAFF_ROLES.includes(role) && isActive
+
+  function hasRole(...roles) {
+    return !!role && isActive && roles.includes(role)
+  }
+
   const value = {
     session,
     user: session?.user ?? null,
     profile,
-    isAdmin: profile?.role === 'admin',
+    role,
+    isAdmin,
+    isSuperAdmin,
+    isStaff,
+    hasRole,
     loading,
     signIn,
     signOut,

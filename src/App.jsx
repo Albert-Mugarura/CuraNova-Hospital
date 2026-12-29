@@ -22,6 +22,7 @@ import AdminApplications from './pages/admin/AdminApplications'
 import AdminEnquiries from './pages/admin/AdminEnquiries'
 import AdminNews from './pages/admin/AdminNews'
 import AdminServices from './pages/admin/AdminServices'
+import AdminUsers from './pages/admin/AdminUsers'
 import AdminSettings from './pages/admin/AdminSettings'
 
 import './index.css'
@@ -52,11 +53,30 @@ export default function App() {
             }
           >
             <Route index element={<AdminDashboard />} />
-            <Route path="jobs" element={<AdminJobs />} />
-            <Route path="applications" element={<AdminApplications />} />
-            <Route path="enquiries" element={<AdminEnquiries />} />
-            <Route path="news" element={<AdminNews />} />
-            <Route path="services" element={<AdminServices />} />
+            <Route
+              path="jobs"
+              element={<ProtectedRoute roles={['super_admin', 'admin', 'hr']}><AdminJobs /></ProtectedRoute>}
+            />
+            <Route
+              path="applications"
+              element={<ProtectedRoute roles={['super_admin', 'admin', 'hr']}><AdminApplications /></ProtectedRoute>}
+            />
+            <Route
+              path="enquiries"
+              element={<ProtectedRoute roles={['super_admin', 'admin', 'receptionist']}><AdminEnquiries /></ProtectedRoute>}
+            />
+            <Route
+              path="news"
+              element={<ProtectedRoute roles={['super_admin', 'admin', 'content_manager']}><AdminNews /></ProtectedRoute>}
+            />
+            <Route
+              path="services"
+              element={<ProtectedRoute roles={['super_admin', 'admin', 'content_manager']}><AdminServices /></ProtectedRoute>}
+            />
+            <Route
+              path="users"
+              element={<ProtectedRoute roles={['super_admin']}><AdminUsers /></ProtectedRoute>}
+            />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Routes>
